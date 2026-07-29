@@ -1,20 +1,27 @@
-// ─── Supabase Client (الواجهة الأمامية) ───
+// ─── Supabase Client — اختياري، يعمل فقط عند توفر المتغيرات ───
 import { createClient } from '@supabase/supabase-js';
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || '';
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
 
-if (!supabaseUrl || !supabaseAnonKey) {
-  console.warn('⚠️ VITE_SUPABASE_URL أو VITE_SUPABASE_ANON_KEY غير معرّفة. auth لن يعمل.');
-}
+/** هل Supabase مكوّن (متغيرات البيئة موجودة)؟ */
+export const isSupabaseConfigured = !!(supabaseUrl && supabaseAnonKey);
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+/** عميل Supabase — يُنشأ فقط عند التهيئة */
+export const supabase = isSupabaseConfigured
+  ? createClient(supabaseUrl, supabaseAnonKey)
+  : null;
+
+if (!isSupabaseConfigured) {
+  console.info('💡 وضع التطوير المحلي: Supabase غير مكوّن، يعمل بدون مصادقة');
+}
 
 /**
  * يحضر التوكن الحالي من Supabase session
- * لإرساله مع طلبات API كـ Bearer token
+ * في وضع التطوير يعيد 'dev-mode'
  */
 export async function getAuthToken() {
+  if (!isSupabaseConfigured) return 'dev-mode';
   const { data } = await supabase.auth.getSession();
   return data?.session?.access_token || null;
 }
