@@ -1,0 +1,140 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply antialiased;
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+  }
+}
+
+@layer components {
+  /* ── Glass panel ── */
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+  }
+
+  /* ── Surface card — main content card ── */
+  .surface-card {
+    @apply rounded-xl border border-slate-200/60 bg-white p-6 shadow-sm;
+  }
+
+  /* ── Primary button (green) ── */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-xl bg-[#1a5632] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-all hover:bg-[#154728] hover:shadow active:scale-[0.97] disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  /* ── Secondary button (outline) ── */
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition-all hover:bg-slate-50 hover:border-slate-300 active:scale-[0.97] disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  /* ── Input field ── */
+  .input {
+    @apply w-full rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-700 outline-none transition-all placeholder:text-slate-400;
+  }
+
+  .input:focus {
+    @apply border-emerald-500 ring-2 ring-emerald-500/20;
+  }
+
+  /* ── Report prose — styled markdown output ── */
+  .report-prose {
+    @apply text-sm leading-8 text-slate-700;
+  }
+
+  .report-prose h1 {
+    @apply mb-4 mt-6 text-xl font-black text-slate-800;
+  }
+
+  .report-prose h2 {
+    @apply mb-3 mt-5 text-lg font-black text-slate-800 border-b border-slate-100 pb-2;
+  }
+
+  .report-prose h3 {
+    @apply mb-2 mt-4 text-base font-bold text-slate-700;
+  }
+
+  .report-prose h4 {
+    @apply mb-2 mt-3 text-sm font-bold text-slate-600;
+  }
+
+  .report-prose p {
+    @apply mb-3 leading-8;
+  }
+
+  .report-prose ul {
+    @apply mb-3 mr-4 list-disc space-y-1;
+  }
+
+  .report-prose ol {
+    @apply mb-3 mr-4 list-decimal space-y-1;
+  }
+
+  .report-prose li {
+    @apply leading-7;
+  }
+
+  .report-prose strong {
+    @apply font-bold text-slate-800;
+  }
+
+  .report-prose em {
+    @apply italic text-slate-600;
+  }
+
+  .report-prose blockquote {
+    @apply my-3 border-r-4 border-emerald-300 bg-emerald-50/50 py-2 pr-4 text-slate-600;
+  }
+
+  .report-prose code {
+    @apply rounded bg-slate-100 px-1.5 py-0.5 text-xs font-mono text-slate-700;
+  }
+
+  .report-prose pre {
+    @apply my-3 overflow-x-auto rounded-lg bg-slate-800 p-4 text-sm text-slate-100;
+  }
+
+  .report-prose pre code {
+    @apply bg-transparent p-0 text-slate-100;
+  }
+
+  .report-prose table {
+    @apply my-3 w-full border-collapse rounded-lg border border-slate-200 text-sm;
+  }
+
+  .report-prose th {
+    @apply border border-slate-200 bg-slate-50 px-3 py-2 text-right font-bold text-slate-700;
+  }
+
+  .report-prose td {
+    @apply border border-slate-200 px-3 py-2 text-right;
+  }
+
+  .report-prose hr {
+    @apply my-6 border-slate-200;
+  }
+
+  .report-prose a {
+    @apply text-emerald-600 underline hover:text-emerald-700;
+  }
+
+  /* ── Scrollbar ── */
+  .report-prose::-webkit-scrollbar {
+    @apply h-2;
+  }
+
+  .report-prose::-webkit-scrollbar-track {
+    @apply rounded-full bg-slate-100;
+  }
+
+  .report-prose::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-slate-300;
+  }
+}

@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head><meta charset="UTF-8"><style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;600;700;800&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Cairo', 'Tahoma', sans-serif;
+  color: #1a1a2e;
+  line-height: 1.9;
+  padding: 30px 45px;
+  font-size: 11.5pt;
+  direction: rtl;
+  background: #fafafa;
+}
+
+/* Cover page */
+.cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 95vh;
+  text-align: center;
+  padding: 80px 60px;
+  page-break-after: always;
+  background: linear-gradient(180deg, #fafafa 0%, #ffffff 50%, #f5f5f0 100%);
+  position: relative;
+}
+.cover::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #1a5632 0%, #2d7a4a 50%, #1a5632 100%);
+}
+.cover .org-name {
+  font-size: 11pt;
+  color: #1a5632;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 40px;
+}
+.cover h1 {
+  font-family: 'Noto Kufi Arabic', 'Cairo', sans-serif;
+  font-size: 32pt;
+  font-weight: 800;
+  color: #1a5632;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+.cover .subtitle {
+  font-size: 16pt;
+  color: #5a6b5a;
+  font-weight: 600;
+  margin-bottom: 50px;
+}
+.cover .divider {
+  width: 80px;
+  height: 3px;
+  background: #b8860b;
+  margin: 0 auto 40px;
+}
+.cover .meta {
+  font-size: 10pt;
+  color: #8a9a8a;
+  line-height: 2;
+}
+.cover .confidential {
+  display: inline-block;
+  margin-top: 40px;
+  padding: 10px 40px;
+  border: 2px solid #8b0000;
+  color: #8b0000;
+  font-weight: 700;
+  font-size: 10pt;
+  letter-spacing: 1px;
+}
+
+/* Headings */
+h1 {
+  font-family: 'Noto Kufi Arabic', 'Cairo', sans-serif;
+  font-size: 22pt;
+  font-weight: 800;
+  color: #1a5632;
+  margin: 50px 0 25px;
+  padding-bottom: 12px;
+  border-bottom: 3px solid #1a5632;
+  page-break-before: always;
+}
+h1:first-of-type { page-break-before: avoid; }
+
+h2 {
+  font-family: 'Noto Kufi Arabic', 'Cairo', sans-serif;
+  font-size: 15pt;
+  font-weight: 700;
+  color: #2d4a2d;
+  margin: 30px 0 16px;
+  padding-right: 14px;
+  border-right: 4px solid #b8860b;
+}
+
+h3 {
+  font-size: 12pt;
+  font-weight: 700;
+  color: #3a4a3a;
+  margin: 20px 0 10px;
+}
+
+p {
+  margin-bottom: 14px;
+  text-align: justify;
+  color: #2a2a2a;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 18px 0 28px;
+  font-size: 9.5pt;
+  page-break-inside: avoid;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+th {
+  background: #1a5632;
+  color: #f5f5f0;
+  font-weight: 700;
+  padding: 10px 12px;
+  text-align: center;
+  font-size: 9.5pt;
+}
+td {
+  padding: 9px 12px;
+  border: 1px solid #d8ddd8;
+  text-align: center;
+  color: #2a2a2a;
+}
+tr:nth-child(even) td { background: #f8faf6; }
+tr:nth-child(odd) td { background: #ffffff; }
+
+/* Lists */
+ul, ol { margin: 8px 0 16px; padding-right: 28px; }
+li { margin-bottom: 8px; color: #2a2a2a; }
+
+strong { color: #1a5632; }
+
+blockquote {
+  background: #f4f7f2;
+  border-right: 4px solid #b8860b;
+  padding: 14px 22px;
+  margin: 18px 0;
+  font-weight: 500;
+  color: #3a4a3a;
+  font-size: 11pt;
+}
+
+pre {
+  background: #1e293b;
+  color: #e2e8f0;
+  padding: 16px 20px;
+  border-radius: 6px;
+  direction: ltr;
+  text-align: left;
+  font-size: 8.5pt;
+  overflow-x: auto;
+  margin: 14px 0;
+  line-height: 1.5;
+}
+code { font-family: 'Consolas', 'Courier New', monospace; }
+
+hr { border: none; border-top: 1px solid #d8ddd8; margin: 30px 0; }
+
+@page { margin: 20mm 15mm; }
+@media print {
+  body { background: white; padding: 0; }
+  .cover { min-height: 100vh; }
+}
+
+.highlight-box {
+  background: linear-gradient(135deg, #f0f5ee 0%, #fafafa 100%);
+  border: 1px solid #c8d5c5;
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin: 18px 0;
+  page-break-inside: avoid;
+}
+.highlight-box h3 {
+  color: #1a5632;
+  margin-top: 0;
+  font-size: 12pt;
+}
+
+.gold-box {
+  background: linear-gradient(135deg, #fdf8ed 0%, #fefcf7 100%);
+  border: 1.5px solid #d4a845;
+  border-radius: 8px;
+  padding: 22px 26px;
+  margin: 20px 0;
+  page-break-inside: avoid;
+}
+.gold-box h3 {
+  color: #7a5c10;
+  margin-top: 0;
+}
+.gold-box .amount {
+  font-size: 24pt;
+  font-weight: 800;
+  color: #8a5c00;
+}
+
+/* Disclaimer */
+.disclaimer {
+  background: #fff3cd;
+  border: 1px solid #ffc107;
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin: 20px 0;
+  font-size: 10pt;
+  color: #856404;
+}
+
+/* Source citation */
+.source-citation {
+  font-size: 9pt;
+  color: #6c757d;
+  font-style: italic;
+  margin-top: 8px;
+}
+</style></head>
+<body>
+
+<div class="cover">
+  <div class="org-name">بزنس ناو  |  Business Now</div>
+  <div class="divider"></div>
+  <h1>دراسة جدوى<br>منصة اللوجستيات الذكية للتوصيل السريع</h1>
+  <p class="subtitle">تحسين مسارات التوصيل باستخدام الذكاء الاصطناعي، وتسيير مركبات ذاتية القيادة وطائرات بدون طيار للتوصيل الأخير.</p>
+  <div class="divider"></div>
+  <p class="meta">
+    يوليو ٢٠٢٦<br>
+    المملكة العربية السعودية
+  </p>
+  <div class="confidential">وثيقة سرية</div>
+</div>
+
+<h1>فهرس المحتويات</h1>
+<ol class="toc-list">
+  <li>مقدمة عن المشروع</li>
+  <li>منهجية الدراسة</li>
+  <li>الملخص التنفيذي</li>
+  <li>تحليل السوق والفرص</li>
+  <li>تقدير حجم السوق المستهدف</li>
+  <li>جاهزية السوق</li>
+  <li>المصفوفة التنافسية</li>
+  <li>القطاعات الاستهلاكية المستهدفة</li>
+  <li>شخصية العميل المستهدف</li>
+  <li>الجدوى الفنية والتقنية</li>
+  <li>نموذج العمل</li>
+  <li>الاستراتيجية التشغيلية</li>
+  <li>تحليل نقاط القوة والضعف (SWOT)</li>
+  <li>الاستراتيجية التسويقية</li>
+  <li>التوقعات المالية</li>
+  <li>إدارة المخاطر</li>
+  <li>خريطة الطريق</li>
+  <li>الحوكمة والهيكل التنظيمي</li>
+  <li>المعلومات العامة للمشروع</li>
+  <li>وصف المنتجات والخدمات</li>
+  <li>الأثر التقني للمشروع</li>
+  <li>الموارد البشرية وخطة التوظيف</li>
+  <li>متطلبات رأس المال واستراتيجية التمويل</li>
+  <li>النتائج والتوصيات</li>
+</ol>
+
+<hr>
+<h1>1. مقدمة عن المشروع</h1>
+<h2>منصة اللوجستيات الذكية للتوصيل السريع</h2>
+<h2>مقدمة عن المشروع</h2>
+<p>يهدف هذا المشروع إلى تقديم حلول مبتكرة تلبي احتياجات السوق السعودي.</p>
+
+<div class="disclaimer">
+    <strong>📊 ملاحظة المصداقية:</strong> درجة المصداقية: 3.0/10
+    — مصادر رسمية: 0 | تقديرات: 0
+    ⚠️ يُنصح بإضافة تنبيه
+  </div>
+<hr>
+<h1>2. منهجية الدراسة</h1>
+<h2>منصة اللوجستيات الذكية للتوصيل السريع</h2>
+<h2>منهجية الدراسة</h2>
+<p>اعتمدت هذه الدراسة على منهجية علمية تجمع بين التحليل الكمي والنوعي.</p>
+
+<div class="disclaimer">
+    <strong>📊 ملاحظة المصداقية:</strong> درجة المصداقية: 3.0/10
+    — مصادر رسمية: 0 | تقديرات: 0
+    ⚠️ يُنصح بإضافة تنبيه
+  </div>
+<hr>
+<h1>3. الملخص التنفيذي</h1>
+<h2>منصة اللوجستيات الذكية للتوصيل السريع</h2>
+<h2>الملخص التنفيذي</h2>
+<p>الملخص التنفيذي يقدم نظرة شاملة عن المشروع.</p>
+
+<div class="disclaimer">
+    <strong>📊 ملاحظة المصداقية:</strong> درجة المصداقية: 3.0/10
+    — مصادر رسمية: 0 | تقديرات: 0
+    ⚠️ يُنصح بإضافة تنبيه
+  </div>
+<hr>
+<h1>4. تحليل السوق والفرص</h1>
+<h2>منصة اللوجستيات الذكية للتوصيل السريع</h2>
+<h2>تحليل السوق والفرص</h2>
+<p>تحليل السوق يوضح الفرص المتاحة.</p>
+
+<div class="disclaimer">
+    <strong>📊 ملاحظة المصداقية:</strong> درجة المصداقية: 3.0/10
+    — مصادر رسمية: 0 | تقديرات: 0
+    ⚠️ يُنصح بإضافة تنبيه
+  </div>
+<hr>
+<h1>5. تقدير حجم السوق المستهدف</h1>
+<h2>منصة اللوجستيات الذكية للتوصيل السريع</h2>
+<p>تقدير حجم السوق المستهدف (تقدير أولي)</p>
+
+<div class="disclaimer">
+    <strong>📊 ملاحظة المصداقية:</strong> درجة المصداقية: 2.5/10
+    — مصادر رسمية: 0 | تقديرات: 1
+    ⚠️ يُنصح بإضافة تنبيه
+  </div>
+<hr>
+<h1>6. جاهزية السوق</h1>
+<h2>منصة اللوجستيات الذكية للتوصيل السريع</h2>
+<h2>جاهزية السوق</h2>
+<p>السوق يظهر جاهزية متوسطة لهذا المشروع.</p>
+
+<div class="disclaimer">
+    <strong>📊 ملاحظة المصداقية:</strong> درجة المصداقية: 3.0/10
+    — مصادر رسمية: 0 | تقديرات: 0
+    ⚠️ يُنصح بإضافة تنبيه
+  </div>
+<hr>
+<h1>7. المصفوفة التنافسية</h1>
+<h2>منصة اللوجستيات الذكية للتوصيل السريع</h2>
+<p>المصفوفة التنافسية (تقدير أولي)</p>
+
+<div class="disclaimer">
+    <strong>📊 ملاحظة المصداقية:</strong> درجة المصداقية: 2.5/10
+    — مصادر رسمية: 0 | تقديرات: 1
+    ⚠️ يُنصح بإضافة تنبيه
+  </div>
+<hr>
+<h1>8. القطاعات الاستهلاكية المستهدفة</h1>
+<h2>منصة اللوجستيات الذكية للتوصيل السريع</h2>
+<h2>القطاعات الاستهلاكية المستهدفة</h2>
+<p>القطاعات المستهدفة تتنوع حسب طبيعة المشروع.</p>
+
+<div class="disclaimer">
+    <strong>📊 ملاحظة المصداقية:</strong> درجة المصداقية: 3.0/10
+    — مصادر رسمية: 0 | تقديرات: 0
+    ⚠️ يُنصح بإضافة تنبيه
+  </div>
+<hr>
+<h1>9. شخصية العميل المستهدف</h1>
+<h2>منصة اللوجستيات الذكية للتوصيل السريع</h2>
+<p>شخصية العميل المستهدف (تقدير أولي)</p>
+
+<div class="disclaimer">
+    <strong>📊 ملاحظة المصداقية:</strong> درجة المصداقية: 2.5/10
+    — مصادر رسمية: 0 | تقديرات: 1
+    ⚠️ يُنصح بإضافة تنبيه
+  </div>
+<hr>
+<h1>10. الجدوى الفنية والتقنية</h1>
+<h2>منصة اللوجستيات الذكية للتوصيل السريع</h2>
+<h2>الجدوى الفنية والتقنية</h2>
+<p>الجدوى الفنية للمشروع إيجابية.</p>
+
+<div class="disclaimer">
+    <strong>📊 ملاحظة المصداقية:</strong> درجة المصداقية: 3.0/10
+    — مصادر رسمية: 0 | تقديرات: 0
+    ⚠️ يُنصح بإضافة تنبيه
+  </div>
+<hr>
+<h1>11. نموذج العمل</h1>
+<h2>منصة اللوجستيات الذكية للتوصيل السريع</h2>
+<h2>نموذج العمل</h2>
+<p>نموذج العمل يعتمد على تقديم خدمات مبتكرة.</p>
+
+<div class="disclaimer">
+    <strong>📊 ملاحظة المصداقية:</strong> درجة المصداقية: 3.0/10
+    — مصادر رسمية: 0 | تقديرات: 0
+    ⚠️ يُنصح بإضافة تنبيه
+  </div>
+<hr>
+<h1>12. الاستراتيجية التشغيلية</h1>
+<h2>منصة اللوجستيات الذكية للتوصيل السريع</h2>
+<h2>الاستراتيجية التشغيلية</h2>
+<p>الاستراتيجية التشغيلية تركز على الكفاءة والجودة.</p>
+
+<div class="disclaimer">
+    <strong>📊 ملاحظة المصداقية:</strong> درجة المصداقية: 3.0/10
+    — مصادر رسمية: 0 | تقديرات: 0
+    ⚠️ يُنصح بإضافة تنبيه
+  </div>
+<hr>
+<h1>13. تحليل نقاط القوة والضعف (SWOT)</h1>
+<h2>منصة اللوجستيات الذكية للتوصيل السريع</h2>
+<p>تحليل نقاط القوة والضعف (SWOT) (تقدير أولي)</p>
+
+<div class="disclaimer">
+    <strong>📊 ملاحظة المصداقية:</strong> درجة المصداقية: 2.5/10
+    — مصادر رسمية: 0 | تقديرات: 1
+    ⚠️ يُنصح بإضافة تنبيه
+  </div>
+<hr>
+<h1>14. الاستراتيجية التسويقية</h1>
+<h2>منصة اللوجستيات الذكية للتوصيل السريع</h2>
+<h2>الاستراتيجية التسويقية</h2>
+<p>الاستراتيجية التسويقية تستهدف الوصول للجمهور المناسب.</p>
+
+<div class="disclaimer">
+    <strong>📊 ملاحظة المصداقية:</strong> درجة المصداقية: 3.0/10
+    — مصادر رسمية: 0 | تقديرات: 0
+    ⚠️ يُنصح بإضافة تنبيه
+  </div>
+<hr>
+<h1>15. التوقعات المالية</h1>
+<p>⚠️ <strong>تنبيه</strong>: هذه التوقعات تقديرية أولية مبنية على معايير القطاع والمتوسطات السوقية. يُنصح بإجراء دراسة مالية متعمقة مع مستشار مالي معتمد قبل الاعتماد النهائي.</p>
+<p>تحليل مالي تقديري لخمس سنوات (2027-2031) مبني على معايير القطاع السعودي والبيانات الرسمية المتاحة. يُنصح بالتحقق من جميع الأرقام مع المصادر الأصلية قبل الاعتماد النهائي.</p>
+
+<div class="disclaimer">
+    <strong>📊 ملاحظة المصداقية:</strong> درجة المصداقية: 4.0/10
+    — مصادر رسمية: 0 | تقديرات: 2
+    ✅ يحتوي تنبيهاً
+  </div>
+<hr>
+<h1>16. إدارة المخاطر</h1>
+<p>تعتمد إدارة المخاطر في هذا المشروع على منهجية ISO 3100. تم تحديد 6 مخاطر رئيسية. مستوى المخاطر الكلي مقبول بشرط تنفيذ ضوابط الحوكمة.</p>
+
+<div class="disclaimer">
+    <strong>📊 ملاحظة المصداقية:</strong> درجة المصداقية: 5.0/10
+    — مصادر رسمية: 0 | تقديرات: 0
+    ✅ يحتوي تنبيهاً
+  </div>
+<hr>
+<h1>17. خريطة الطريق</h1>
+<h2>منصة اللوجستيات الذكية للتوصيل السريع</h2>
+<h2>خريطة الطريق</h2>
+<p>خريطة الطريق توضح مراحل التنفيذ.</p>
+
+<div class="disclaimer">
+    <strong>📊 ملاحظة المصداقية:</strong> درجة المصداقية: 3.0/10
+    — مصادر رسمية: 0 | تقديرات: 0
+    ⚠️ يُنصح بإضافة تنبيه
+  </div>
+<hr>
+<h1>18. الحوكمة والهيكل التنظيمي</h1>
+<h2>منصة اللوجستيات الذكية للتوصيل السريع</h2>
+<h2>الحوكمة والهيكل التنظيمي</h2>
+<p>هيكل الحوكمة يضمن الشفافية والمساءلة.</p>
+
+<div class="disclaimer">
+    <strong>📊 ملاحظة المصداقية:</strong> درجة المصداقية: 3.0/10
+    — مصادر رسمية: 0 | تقديرات: 0
+    ⚠️ يُنصح بإضافة تنبيه
+  </div>
+<hr>
+<h1>19. المعلومات العامة للمشروع</h1>
+<h2>منصة اللوجستيات الذكية للتوصيل السريع</h2>
+<p>المعلومات العامة للمشروع (تقدير أولي)</p>
+
+<div class="disclaimer">
+    <strong>📊 ملاحظة المصداقية:</strong> درجة المصداقية: 2.5/10
+    — مصادر رسمية: 0 | تقديرات: 1
+    ⚠️ يُنصح بإضافة تنبيه
+  </div>
+<hr>
+<h1>20. وصف المنتجات والخدمات</h1>
+<h2>منصة اللوجستيات الذكية للتوصيل السريع</h2>
+<h2>وصف المنتجات والخدمات</h2>
+<p>وصف المنتجات والخدمات.</p>
+
+<div class="disclaimer">
+    <strong>📊 ملاحظة المصداقية:</strong> درجة المصداقية: 3.0/10
+    — مصادر رسمية: 0 | تقديرات: 0
+    ⚠️ يُنصح بإضافة تنبيه
+  </div>
+<hr>
+<h1>21. الأثر التقني للمشروع</h1>
+<h2>منصة اللوجستيات الذكية للتوصيل السريع</h2>
+<h2>الأثر التقني للمشروع</h2>
+<p>الأثر التقني للمشروع إيجابي.</p>
+
+<div class="disclaimer">
+    <strong>📊 ملاحظة المصداقية:</strong> درجة المصداقية: 3.0/10
+    — مصادر رسمية: 0 | تقديرات: 0
+    ⚠️ يُنصح بإضافة تنبيه
+  </div>
+<hr>
+<h1>22. الموارد البشرية وخطة التوظيف</h1>
+<h2>منصة اللوجستيات الذكية للتوصيل السريع</h2>
+<h2>الموارد البشرية وخطة التوظيف</h2>
+<p>خطة الموارد البشرية.</p>
+
+<div class="disclaimer">
+    <strong>📊 ملاحظة المصداقية:</strong> درجة المصداقية: 3.0/10
+    — مصادر رسمية: 0 | تقديرات: 0
+    ⚠️ يُنصح بإضافة تنبيه
+  </div>
+<hr>
+<h1>23. متطلبات رأس المال واستراتيجية التمويل</h1>
+<h2>منصة اللوجستيات الذكية للتوصيل السريع</h2>
+<h2>متطلبات رأس المال واستراتيجية التمويل</h2>
+<p>متطلبات رأس المال.</p>
+
+<div class="disclaimer">
+    <strong>📊 ملاحظة المصداقية:</strong> درجة المصداقية: 3.0/10
+    — مصادر رسمية: 0 | تقديرات: 0
+    ⚠️ يُنصح بإضافة تنبيه
+  </div>
+<hr>
+<h1>24. النتائج والتوصيات</h1>
+<h2>منصة اللوجستيات الذكية للتوصيل السريع</h2>
+<h2>النتائج والتوصيات</h2>
+<p>النتائج والتوصيات.</p>
+
+<div class="disclaimer">
+    <strong>📊 ملاحظة المصداقية:</strong> درجة المصداقية: 3.0/10
+    — مصادر رسمية: 0 | تقديرات: 0
+    ⚠️ يُنصح بإضافة تنبيه
+  </div>
+
+<hr>
+<div style="text-align:center; padding:40px 0 20px; color:#8a9a8a; font-size:10pt; border-top:1px solid #d8ddd8; margin-top:40px;">
+  <p style="font-weight:700; color:#1a5632; font-size:11pt; text-align:center;">منصة اللوجستيات الذكية للتوصيل السريع</p>
+  <p style="text-align:center;">
+    هذه الوثيقة سرية ومخصصة لصاحب المشروع فقط.<br>
+    النسخة 1.0 — يوليو ٢٠٢٦
+  </p>
+  <p style="text-align:center; margin-top:10px;">
+    ⚠️ إخلاء مسؤولية: جميع الأرقام والتقديرات في هذا التقرير مبنية على بيانات رسمية متاحة (2024-2025) وتحليل آلي. بعض الأرقام قد تحتاج تحديثاً أو تأكيداً من المصادر الأصلية. هذا التقرير ليس نصيحة مالية أو استثمارية. يُنصح بالتحقق من جميع الأرقام مع الجهات الرسمية المختصة قبل اتخاذ قرارات مالية.
+  </p>
+</div>
+</body></html>

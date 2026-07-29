@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بزنس ناو — النموذج الداكن</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Noto+Kufi+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Noto Kufi Arabic', sans-serif;
+      background: #08090a;
+      color: #f7f8f8;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    :root {
+      --bg-deep: #08090a;
+      --bg-panel: #0f1011;
+      --bg-surface: #191a1b;
+      --bg-hover: rgba(255,255,255,0.03);
+      --text-primary: #f7f8f8;
+      --text-secondary: #8a8f98;
+      --text-muted: #62666d;
+      --green: #3ecf8e;
+      --green-dim: rgba(62, 207, 142, 0.15);
+      --gold: #b8860b;
+      --gold-dim: rgba(184, 134, 11, 0.15);
+      --border: rgba(255,255,255,0.08);
+      --border-subtle: rgba(255,255,255,0.04);
+      --radius: 8px;
+      --radius-sm: 6px;
+    }
+    h1, h2, h3, h4 { font-family: 'Cairo', sans-serif; font-weight: 600; }
+
+    /* Navbar */
+    .navbar {
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      padding: 0 32px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-brand svg { width: 32px; height: 32px; }
+    .nav-brand span {
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .nav-brand .accent { color: var(--green); }
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: color 0.15s;
+      padding: 4px 0;
+    }
+    .nav-links a:hover { color: var(--text-primary); }
+    .nav-links a.active {
+      color: var(--text-primary);
+      border-bottom: 2px solid var(--green);
+    }
+    .nav-actions { display: flex; gap: 10px; }
+    .btn {
+      padding: 8px 20px;
+      border-radius: 9999px;
+      border: none;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-ghost {
+      background: rgba(255,255,255,0.04);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.08); }
+    .btn-primary {
+      background: var(--green);
+      color: #08090a;
+      font-weight: 700;
+    }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    /* Layout */
+    .layout {
+      display: flex;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 24px 32px;
+      gap: 24px;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      flex-shrink: 0;
+    }
+    .sidebar-section {
+      margin-bottom: 24px;
+    }
+    .sidebar-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+      padding-right: 12px;
+    }
+    .sidebar-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-decoration: none;
+    }
+    .sidebar-item:hover { background: var(--bg-hover); color: var(--text-primary); }
+    .sidebar-item.active {
+      background: var(--green-dim);
+      color: var(--green);
+    }
+    .sidebar-item .count-badge {
+      margin-right: auto;
+      background: rgba(255,255,255,0.06);
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Main content */
+    .main-content { flex: 1; min-width: 0; }
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+    .page-header h1 {
+      font-size: 1.3rem;
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+    .page-header .breadcrumb {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .page-actions { display: flex; gap: 8px; }
+
+    /* KPI Row */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      transition: border-color 0.15s;
+    }
+    .kpi-card:hover { border-color: rgba(255,255,255,0.15); }
+    .kpi-card .kpi-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .kpi-card .kpi-value {
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .kpi-card .kpi-change {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.7rem;
+      margin-top: 6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .kpi-change.up { background: rgba(62, 207, 142, 0.12); color: var(--green); }
+    .kpi-change.down { background: rgba(239, 68, 68, 0.12); color: #ef4444; }
+
+    /* Section Tabs */
+    .section-tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 16px;
+      background: var(--bg-panel);
+      padding: 4px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      width: fit-content;
+    }
+    .tab-btn {
+      padding: 6px 16px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { color: var(--text-primary); }
+    .tab-btn.active {
+      background: rgba(255,255,255,0.08);
+      color: var(--text-primary);
+    }
+
+    /* Projects List */
+    .project-list { display: flex; flex-direction: column; gap: 6px; }
+    .project-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      transition: all 0.15s;
+      cursor: pointer;
+    }
+    .project-item:hover {
+      background: var(--bg-hover);
+      border-color: var(--border);
+    }
+    .project-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .project-icon.green { background: var(--green-dim); }
+    .project-icon.gold { background: var(--gold-dim); }
+    .project-info { flex: 1; min-width: 0; }
+    .project-info .project-name {
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--text-primary);
+    }
+    .project-info .project-meta {
+      display: flex;
+      gap: 12px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .project-status {
+      font-size: 0.72rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+    .project-status.active { background: rgba(62, 207, 142, 0.1); color: var(--green); }
+    .project-status.draft { background: rgba(251, 146, 60, 0.1); color: #fb923c; }
+    .project-status.done { background: rgba(96, 165, 250, 0.1); color: #60a5fa; }
+
+    /* Activity */
+    .activity-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-top: 20px;
+    }
+    .activity-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .activity-header h3 {
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+    .activity-header a {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+    .activity-header a:hover { color: var(--green); }
+    .activity-item {
+      display: flex;
+      gap: 10px;
+      padding: 8px 0;
+      font-size: 0.82rem;
+      align-items: flex-start;
+    }
+    .activity-item + .activity-item { border-top: 1px solid var(--border-subtle); }
+    .activity-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      margin-top: 7px;
+      flex-shrink: 0;
+    }
+    .activity-dot.green { background: var(--green); }
+    .activity-dot.gold { background: var(--gold); }
+    .activity-dot.blue { background: #60a5fa; }
+    .activity-text { flex: 1; color: var(--text-secondary); }
+    .activity-text strong { color: var(--text-primary); font-weight: 500; }
+    .activity-time {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Right panel */
+    .right-panel {
+      width: 280px;
+      flex-shrink: 0;
+    }
+    .right-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .right-card h3 {
+      font-size: 0.88rem;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+    .insight-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      font-size: 0.82rem;
+    }
+    .insight-item + .insight-item { border-top: 1px solid var(--border-subtle); }
+    .insight-item .label { color: var(--text-secondary); }
+    .insight-item .value { font-weight: 600; color: var(--text-primary); }
+    .progress-bar {
+      height: 4px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 999px;
+      margin-top: 6px;
+      overflow: hidden;
+    }
+    .progress-bar .fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s;
+    }
+    .fill.green { background: var(--green); }
+    .fill.gold { background: var(--gold); }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .sidebar { display: none; }
+      .right-panel { display: none; }
+      .kpi-row { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .layout { padding: 16px; }
+      .navbar { padding: 0 16px; }
+      .nav-links { display: none; }
+      .kpi-row { grid-template-columns: 1fr; }
+    }
+
+    /* Animations */
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .kpi-card, .project-item, .right-card { animation: slideUp 0.3s ease-out both; }
+    .kpi-card:nth-child(2) { animation-delay: 0.05s; }
+    .kpi-card:nth-child(3) { animation-delay: 0.1s; }
+    .kpi-card:nth-child(4) { animation-delay: 0.15s; }
+    .project-item:nth-child(2) { animation-delay: 0.05s; }
+    .project-item:nth-child(3) { animation-delay: 0.1s; }
+    .project-item:nth-child(4) { animation-delay: 0.15s; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <svg viewBox="0 0 32 32" fill="none">
+        <rect width="32" height="32" rx="6" fill="#3ecf8e"/>
+        <text x="16" y="23" text-anchor="middle" fill="#08090a" font-family="Cairo" font-size="18" font-weight="800">ب</text>
+      </svg>
+      <span>بزنس <span class="accent">ناو</span></span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#" class="active">الرئيسية</a></li>
+      <li><a href="#">المشاريع</a></li>
+      <li><a href="#">الدراسات</a></li>
+      <li><a href="#">خطط العمل</a></li>
+      <li><a href="#">التقارير</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn btn-ghost">تسجيل</button>
+      <button class="btn btn-primary">ابدأ مجاناً</button>
+    </div>
+  </nav>
+
+  <!-- Layout -->
+  <div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-label">التنقل</div>
+        <a href="#" class="sidebar-item active">📊 لوحة البيانات</a>
+        <a href="#" class="sidebar-item">💡 الأفكار</a>
+        <a href="#" class="sidebar-item">📋 دراسات الجدوى</a>
+        <a href="#" class="sidebar-item">📄 خطط العمل</a>
+        <a href="#" class="sidebar-item">⚙️ الإعدادات</a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">القطاعات</div>
+        <a href="#" class="sidebar-item">التقنية <span class="count-badge">١٢</span></a>
+        <a href="#" class="sidebar-item">المالية <span class="count-badge">٨</span></a>
+        <a href="#" class="sidebar-item">الزراعة <span class="count-badge">٦</span></a>
+        <a href="#" class="sidebar-item">الصحة <span class="count-badge">٥</span></a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <div class="page-header">
+        <div>
+          <h1>لوحة البيانات</h1>
+          <div class="breadcrumb">الرئيسية / نظرة عامة</div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-ghost">تصدير</button>
+          <button class="btn btn-primary">+ مشروع جديد</button>
+        </div>
+      </div>
+
+      <!-- KPI Row -->
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-label">إجمالي المشاريع</div>
+          <div class="kpi-value">٢٤</div>
+          <div class="kpi-change up">↑ ٣ هذا الشهر</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">دراسات الجدوى</div>
+          <div class="kpi-value">١٦</div>
+          <div class="kpi-change up">↑ ٦٧٪</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">خطط العمل</div>
+          <div class="kpi-value">١١</div>
+          <div class="kpi-change up">↑ ٤ جديدة</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">نسبة الإنجاز</div>
+          <div class="kpi-value">٧٣٪</div>
+          <div class="kpi-change up">↑ ١٢٪</div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="section-tabs">
+        <button class="tab-btn active">جميع المشاريع</button>
+        <button class="tab-btn">قيد التنفيذ</button>
+        <button class="tab-btn">المكتملة</button>
+      </div>
+
+      <!-- Project List -->
+      <div class="project-list">
+        <div class="project-item">
+          <div class="project-icon green">🤖</div>
+          <div class="project-info">
+            <div class="project-name">منصة توظيف ذكية بالذكاء الاصطناعي</div>
+            <div class="project-meta">
+              <span>التقنية والبرمجيات</span>
+              <span>•</span>
+              <span>آخر تحديث: منذ ٣ ساعات</span>
+            </div>
+          </div>
+          <div class="project-status active">● نشط</div>
+        </div>
+        <div class="project-item">
+          <div class="project-icon gold">🍽️</div>
+          <div class="project-info">
+            <div class="project-name">مطعم صحي ذكي بالطلب المسبق</div>
+            <div class="project-meta">
+              <span>المشروبات والأطعمة</span>
+              <span>•</span>
+              <span>آخر تحديث: أمس</span>
+            </div>
+          </div>
+          <div class="project-status draft">● مسودة</div>
+        </div>
+        <div class="project-item">
+          <div class="project-icon green">🌿</div>
+          <div class="project-info">
+            <div class="project-name">مشروع تشجير المدن الذكية</div>
+            <div class="project-meta">
+              <span>الاستدامة والبيئة</span>
+              <span>•</span>
+              <span>آخر تحديث: منذ ٥ أيام</span>
+            </div>
+          </div>
+          <div class="project-status done">● دراسة كاملة</div>
+        </div>
+        <div class="project-item">
+          <div class="project-icon gold">🕋</div>
+          <div class="project-info">
+            <div class="project-name">تطبيق خدمات الحج الرقمية</div>
+            <div class="project-meta">
+              <span>الحج والعمرة</span>
+              <span>•</span>
+              <span>آخر تحديث: الأسبوع الماضي</span>
+            </div>
+          </div>
+          <div class="project-status active">● نشط</div>
+        </div>
+      </div>
+
+      <!-- Activity Panel -->
+      <div class="activity-panel">
+        <div class="activity-header">
+          <h3>آخر النشاطات</h3>
+          <a href="#">عرض الكل ←</a>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot green"></div>
+          <div class="activity-text"><strong>تم إنشاء</strong> دراسة جدوى لمشروع منصة التوظيف الذكية</div>
+          <div class="activity-time">منذ ٣ س</div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot gold"></div>
+          <div class="activity-text"><strong>تم تحديث</strong> خطة العمل لمطعم صحي</div>
+          <div class="activity-time">منذ ٨ س</div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot blue"></div>
+          <div class="activity-text"><strong>تم توليد</strong> ٤ أفكار جديدة في قطاع السياحة</div>
+          <div class="activity-time">أمس</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Panel -->
+    <aside class="right-panel">
+      <div class="right-card">
+        <h3>نظرة سريعة</h3>
+        <div class="insight-item">
+          <span class="label">المشاريع النشطة</span>
+          <span class="value">١٨</span>
+        </div>
+        <div class="insight-item">
+          <span class="label">قيد المراجعة</span>
+          <span class="value">٤</span>
+        </div>
+        <div class="insight-item">
+          <span class="label">المنافسة</span>
+          <span class="value">٣</span>
+        </div>
+      </div>
+      <div class="right-card">
+        <h3>تقدم المشاريع</h3>
+        <div class="insight-item">
+          <span class="label">التقنية والبرمجيات</span>
+          <span class="value">٨٥٪</span>
+        </div>
+        <div class="progress-bar"><div class="fill green" style="width:85%"></div></div>
+        <div class="insight-item" style="margin-top:10px;">
+          <span class="label">المشروبات والأطعمة</span>
+          <span class="value">٤٢٪</span>
+        </div>
+        <div class="progress-bar"><div class="fill gold" style="width:42%"></div></div>
+        <div class="insight-item" style="margin-top:10px;">
+          <span class="label">الزراعة والأمن الغذائي</span>
+          <span class="value">٦٨٪</span>
+        </div>
+        <div class="progress-bar"><div class="fill green" style="width:68%"></div></div>
+      </div>
+      <div class="right-card">
+        <h3>الإنجازات</h3>
+        <div class="insight-item">
+          <span class="label">🏆 ١٠ مشاريع مكتملة</span>
+        </div>
+        <div class="insight-item">
+          <span class="label">📊 ٥٠ دراسة جدوى</span>
+        </div>
+        <div class="insight-item">
+          <span class="label">💰 ٣ تمويلات</span>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+</body>
+</html>

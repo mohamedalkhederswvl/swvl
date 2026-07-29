@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بزنس ناو — النموذج النظيف</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Noto+Kufi+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Noto Kufi Arabic', sans-serif;
+      background: #ffffff;
+      color: #1e1e1e;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    :root {
+      --white: #ffffff;
+      --warm-bg: #f7f6f4;
+      --green: #1a8a4a;
+      --green-light: #e8f6ef;
+      --gold: #b8860b;
+      --text: #1e1e1e;
+      --text-secondary: #5a5a5a;
+      --text-muted: #8f8f8f;
+      --border: rgba(0,0,0,0.08);
+      --radius: 8px;
+      --max-width: 1080px;
+      --font-display: 'Cairo', sans-serif;
+      --font-body: 'Noto Kufi Arabic', sans-serif;
+    }
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    /* Nav */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 20px 24px;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-brand svg { width: 32px; height: 32px; }
+    .nav-brand span {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .nav-brand span.green { color: var(--green); }
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--green); }
+    .nav-actions { display: flex; gap: 10px; }
+    .btn {
+      padding: 8px 20px;
+      border-radius: 6px;
+      border: none;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--green); color: var(--green); }
+    .btn-primary {
+      background: var(--green);
+      color: white;
+    }
+    .btn-primary:hover { background: #14783d; }
+
+    /* Hero */
+    .hero {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 80px 24px 60px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--green-light);
+      color: var(--green);
+      padding: 4px 14px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+    .hero h1 .accent {
+      color: var(--green);
+    }
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 560px;
+      margin: 0 auto 28px;
+      line-height: 1.7;
+    }
+
+    /* Feature Grid */
+    .features {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 60px 24px 40px;
+    }
+    .features h2 {
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .features .subtitle {
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 40px;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feature-card {
+      background: var(--warm-bg);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      transition: all 0.2s;
+      border: 1px solid transparent;
+    }
+    .feature-card:hover {
+      border-color: var(--border);
+      background: var(--white);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .feature-card .icon {
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+    }
+    .feature-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .feature-card p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Dashboard Section */
+    .dashboard-cross {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+    .dash-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .dash-header h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+    .dash-header a {
+      font-size: 0.85rem;
+      color: var(--green);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .dash-header a:hover { text-decoration: underline; }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-box {
+      background: var(--warm-bg);
+      border-radius: 6px;
+      padding: 16px;
+      border-left: 3px solid var(--green);
+    }
+    .stat-box .num {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .stat-box .lbl {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+    .stat-box.gold { border-left-color: var(--gold); }
+
+    /* Content Cards */
+    .content-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .content-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      background: var(--warm-bg);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .content-row:hover { background: var(--green-light); }
+    .content-row .tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--green);
+      background: rgba(26, 138, 74, 0.08);
+      padding: 2px 8px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .content-row .title {
+      flex: 1;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    .content-row .date {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .content-row .arrow {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Stats Banner */
+    .stats-banner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 60px 24px;
+      text-align: center;
+    }
+    .stats-banner h2 {
+      font-size: 1.3rem;
+      margin-bottom: 32px;
+      font-weight: 700;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .stat-item h3 {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--green);
+    }
+    .stat-item p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* CTA */
+    .cta-section {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 40px 24px 60px;
+      text-align: center;
+    }
+    .cta-card {
+      background: linear-gradient(135deg, #0f2d1a, #1a5632);
+      color: white;
+      padding: 48px 40px;
+      border-radius: 12px;
+    }
+    .cta-card h2 {
+      color: white;
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+    .cta-card p {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.9rem;
+      margin-bottom: 24px;
+    }
+    .cta-card .btn {
+      background: white;
+      color: var(--green);
+      padding: 12px 32px;
+      font-size: 1rem;
+    }
+    .cta-card .btn:hover { background: #f0faf5; }
+
+    /* Footer */
+    .footer {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 32px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+    .footer-links a:hover { color: var(--green); }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero { padding: 48px 20px 40px; }
+      .hero h1 { font-size: 1.8rem; }
+      .nav-links { display: none; }
+      .stat-row { grid-template-columns: repeat(2, 1fr); }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .features, .dashboard-cross, .stats-banner, .cta-section { padding-left: 20px; padding-right: 20px; }
+      .cta-card { padding: 32px 24px; }
+      .footer { flex-direction: column; gap: 12px; text-align: center; }
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero, .feature-card, .stat-box, .stat-item { animation: fadeIn 0.4s ease-out both; }
+    .feature-card:nth-child(2) { animation-delay: 0.08s; }
+    .feature-card:nth-child(3) { animation-delay: 0.15s; }
+    .stat-box:nth-child(2) { animation-delay: 0.05s; }
+    .stat-box:nth-child(3) { animation-delay: 0.1s; }
+    .stat-box:nth-child(4) { animation-delay: 0.15s; }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <svg viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="16" r="16" fill="#1a8a4a"/>
+        <text x="16" y="23" text-anchor="middle" fill="white" font-family="Cairo" font-size="18" font-weight="800">ب</text>
+      </svg>
+      <span><span class="green">بزنس</span> ناو</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#">الرئيسية</a></li>
+      <li><a href="#">المشاريع</a></li>
+      <li><a href="#">المدونة</a></li>
+      <li><a href="#">عن المنصة</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn btn-outline">دخول</button>
+      <button class="btn btn-primary">ابدأ مجاناً</button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-badge">مدعوم بالذكاء الاصطناعي</div>
+    <h1>من فكرة إلى <span class="accent">مشروع</span> <br>في خطوات ذكية</h1>
+    <p>منصة رقمية متكاملة تمنحك الأدوات اللازمة لتحويل أفكارك الريادية إلى مشاريع ناجحة — من التوليد إلى دراسة الجدوى إلى خطة العمل.</p>
+    <button class="btn btn-primary" style="padding:10px 28px;font-size:0.95rem;">ابدأ رحلة مشروعك</button>
+  </section>
+
+  <!-- Features -->
+  <section class="features">
+    <h2>كل ما تحتاجه في مكان واحد</h2>
+    <p class="subtitle">مساحة عمل متكاملة لريادة الأعمال</p>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="icon">💡</div>
+        <h3>توليد الأفكار</h3>
+        <p>أكثر من ٤٨ قطاعاً اقتصادياً مع مئات الأفكار المبتكرة المناسبة للسوق السعودي.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">📊</div>
+        <h3>دراسة الجدوى</h3>
+        <p>يحلل الذكاء الاصطناعي ١٦ محوراً لتقديم تقييم دقيق لجدوى فكرة مشروعك.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">📄</div>
+        <h3>خطة العمل</h3>
+        <p>يولّد خطط عمل احترافية بمعايير المستثمرين، جاهزة للتحميل والعرض.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard Cross-section -->
+  <section class="dashboard-cross">
+    <div class="dash-header">
+      <h2>آخر مشاريعك</h2>
+      <a href="#">عرض كل المشاريع ←</a>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-box">
+        <div class="num">٢٤</div>
+        <div class="lbl">إجمالي المشاريع</div>
+      </div>
+      <div class="stat-box gold">
+        <div class="num">١٦</div>
+        <div class="lbl">دراسات الجدوى</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">١١</div>
+        <div class="lbl">خطط العمل</div>
+      </div>
+      <div class="stat-box gold">
+        <div class="num">٨٥٪</div>
+        <div class="lbl">نسبة التقدم</div>
+      </div>
+    </div>
+
+    <div class="content-list">
+      <div class="content-row">
+        <span class="tag">تقنية</span>
+        <span class="title">منصة توظيف ذكية بالذكاء الاصطناعي</span>
+        <span class="date">منذ ٣ ساعات</span>
+        <span class="arrow">←</span>
+      </div>
+      <div class="content-row">
+        <span class="tag">غذاء</span>
+        <span class="title">تطبيق طلب طعام صحي ذكي</span>
+        <span class="date">أمس</span>
+        <span class="arrow">←</span>
+      </div>
+      <div class="content-row">
+        <span class="tag">بيئة</span>
+        <span class="title">مشروع تشجير المدن الذكية</span>
+        <span class="date">منذ ٥ أيام</span>
+        <span class="arrow">←</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Banner -->
+  <section class="stats-banner">
+    <h2>بزنس ناو في أرقام</h2>
+    <div class="stats-grid">
+      <div class="stat-item">
+        <h3>٤٨</h3>
+        <p>قطاعاً اقتصادياً</p>
+      </div>
+      <div class="stat-item">
+        <h3>٢٠٠+</h3>
+        <p>فكرة مبتكرة</p>
+      </div>
+      <div class="stat-item">
+        <h3>١٠٠٠+</h3>
+        <p>مستخدم نشط</p>
+      </div>
+      <div class="stat-item">
+        <h3>١٠٠٪</h3>
+        <p>سعودي المنشأ</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-card">
+      <h2>استعد لبدء مشروعك</h2>
+      <p>انضم إلى آلاف الرياديين السعوديين وابدأ رحلتك الآن</p>
+      <button class="btn">ابدأ مجاناً →</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <span>© ٢٠٢٦ بزنس ناو — جميع الحقوق محفوظة</span>
+    <div class="footer-links">
+      <a href="#">الخصوصية</a>
+      <a href="#">الشروط</a>
+      <a href="#">اتصل بنا</a>
+    </div>
+  </footer>
+
+</body>
+</html>

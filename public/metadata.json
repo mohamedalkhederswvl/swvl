@@ -1,0 +1,23 @@
+{
+  "name": "Business Now (بزنس ناو)",
+  "short_name": "بزنس ناو",
+  "description": "منصة سعودية متكاملة مدعومة بالذكاء الاصطناعي تساعد رواد الأعمال على توليد أفكار مشاريع، بناء دراسات جدوى احترافية، الحصول على استشارة أعمال فورية، وتوليد محتوى تسويقي - كل ذلك بصياغة سعودية تراعي رؤية 2030.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fafcff",
+  "theme_color": "#0b2a4a",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "categories": [
+    "business",
+    "productivity",
+    "ai"
+  ]
+}

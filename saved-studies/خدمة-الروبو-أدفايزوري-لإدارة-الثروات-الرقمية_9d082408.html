@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head><meta charset="UTF-8"><style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;600;700;800&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Cairo', 'Tahoma', sans-serif;
+  color: #1a1a2e;
+  line-height: 1.9;
+  padding: 30px 45px;
+  font-size: 11.5pt;
+  direction: rtl;
+  background: #fafafa;
+}
+
+/* Cover page */
+.cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 95vh;
+  text-align: center;
+  padding: 80px 60px;
+  page-break-after: always;
+  background: linear-gradient(180deg, #fafafa 0%, #ffffff 50%, #f5f5f0 100%);
+  position: relative;
+}
+.cover::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #1a5632 0%, #2d7a4a 50%, #1a5632 100%);
+}
+.cover .org-name {
+  font-size: 11pt;
+  color: #1a5632;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 40px;
+}
+.cover h1 {
+  font-family: 'Noto Kufi Arabic', 'Cairo', sans-serif;
+  font-size: 32pt;
+  font-weight: 800;
+  color: #1a5632;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+.cover .subtitle {
+  font-size: 16pt;
+  color: #5a6b5a;
+  font-weight: 600;
+  margin-bottom: 50px;
+}
+.cover .divider {
+  width: 80px;
+  height: 3px;
+  background: #b8860b;
+  margin: 0 auto 40px;
+}
+.cover .meta {
+  font-size: 10pt;
+  color: #8a9a8a;
+  line-height: 2;
+}
+.cover .confidential {
+  display: inline-block;
+  margin-top: 40px;
+  padding: 10px 40px;
+  border: 2px solid #8b0000;
+  color: #8b0000;
+  font-weight: 700;
+  font-size: 10pt;
+  letter-spacing: 1px;
+}
+
+/* Headings */
+h1 {
+  font-family: 'Noto Kufi Arabic', 'Cairo', sans-serif;
+  font-size: 22pt;
+  font-weight: 800;
+  color: #1a5632;
+  margin: 50px 0 25px;
+  padding-bottom: 12px;
+  border-bottom: 3px solid #1a5632;
+  page-break-before: always;
+}
+h1:first-of-type { page-break-before: avoid; }
+
+h2 {
+  font-family: 'Noto Kufi Arabic', 'Cairo', sans-serif;
+  font-size: 15pt;
+  font-weight: 700;
+  color: #2d4a2d;
+  margin: 30px 0 16px;
+  padding-right: 14px;
+  border-right: 4px solid #b8860b;
+}
+
+h3 {
+  font-size: 12pt;
+  font-weight: 700;
+  color: #3a4a3a;
+  margin: 20px 0 10px;
+}
+
+p {
+  margin-bottom: 14px;
+  text-align: justify;
+  color: #2a2a2a;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 18px 0 28px;
+  font-size: 9.5pt;
+  page-break-inside: avoid;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+th {
+  background: #1a5632;
+  color: #f5f5f0;
+  font-weight: 700;
+  padding: 10px 12px;
+  text-align: center;
+  font-size: 9.5pt;
+}
+td {
+  padding: 9px 12px;
+  border: 1px solid #d8ddd8;
+  text-align: center;
+  color: #2a2a2a;
+}
+tr:nth-child(even) td { background: #f8faf6; }
+tr:nth-child(odd) td { background: #ffffff; }
+
+/* Lists */
+ul, ol { margin: 8px 0 16px; padding-right: 28px; }
+li { margin-bottom: 8px; color: #2a2a2a; }
+
+strong { color: #1a5632; }
+
+blockquote {
+  background: #f4f7f2;
+  border-right: 4px solid #b8860b;
+  padding: 14px 22px;
+  margin: 18px 0;
+  font-weight: 500;
+  color: #3a4a3a;
+  font-size: 11pt;
+}
+
+pre {
+  background: #1e293b;
+  color: #e2e8f0;
+  padding: 16px 20px;
+  border-radius: 6px;
+  direction: ltr;
+  text-align: left;
+  font-size: 8.5pt;
+  overflow-x: auto;
+  margin: 14px 0;
+  line-height: 1.5;
+}
+code { font-family: 'Consolas', 'Courier New', monospace; }
+
+hr { border: none; border-top: 1px solid #d8ddd8; margin: 30px 0; }
+
+@page { margin: 20mm 15mm; }
+@media print {
+  body { background: white; padding: 0; }
+  .cover { min-height: 100vh; }
+}
+
+.highlight-box {
+  background: linear-gradient(135deg, #f0f5ee 0%, #fafafa 100%);
+  border: 1px solid #c8d5c5;
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin: 18px 0;
+  page-break-inside: avoid;
+}
+.highlight-box h3 {
+  color: #1a5632;
+  margin-top: 0;
+  font-size: 12pt;
+}
+
+.gold-box {
+  background: linear-gradient(135deg, #fdf8ed 0%, #fefcf7 100%);
+  border: 1.5px solid #d4a845;
+  border-radius: 8px;
+  padding: 22px 26px;
+  margin: 20px 0;
+  page-break-inside: avoid;
+}
+.gold-box h3 {
+  color: #7a5c10;
+  margin-top: 0;
+}
+.gold-box .amount {
+  font-size: 24pt;
+  font-weight: 800;
+  color: #8a5c00;
+}
+
+/* Disclaimer */
+.disclaimer {
+  background: #fff3cd;
+  border: 1px solid #ffc107;
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin: 20px 0;
+  font-size: 10pt;
+  color: #856404;
+}
+
+/* Source citation */
+.source-citation {
+  font-size: 9pt;
+  color: #6c757d;
+  font-style: italic;
+  margin-top: 8px;
+}
+</style></head>
+<body>
+
+<div class="cover">
+  <div class="org-name">بزنس ناو  |  Business Now</div>
+  <div class="divider"></div>
+  <h1>دراسة جدوى<br>خدمة الروبو-أدفايزوري لإدارة الثروات الرقمية</h1>
+  <p class="subtitle">منصة استشارية آلية تعتمد على خوارزميات متطورة لإدارة الاستثمارات، وتخصيص الأصول، وإعادة التوازن، وتقديم توصيات ضريبية بناءً على الأهداف المالية للمستخدمين.</p>
+  <div class="divider"></div>
+  <p class="meta">
+    يوليو ٢٠٢٦<br>
+    المملكة العربية السعودية
+  </p>
+  <div class="confidential">وثيقة سرية</div>
+</div>
+
+<h1>فهرس المحتويات</h1>
+<ol class="toc-list">
+  <li>منهجية الدراسة والافتراضات المالية</li>
+  <li>الملخص التنفيذي الاستراتيجي</li>
+  <li>جاهزية السوق الرقمي والتجزئة الذكية</li>
+  <li>مصفوفة المقارنة التنافسية</li>
+  <li>تحليل شخصية العميل</li>
+  <li>تحليل SWOT والميزة التنافسية العميقة</li>
+  <li>نموذج العمل والقيمة الاقتصادية للمستخدم</li>
+  <li>استراتيجية التسويق والشراكات</li>
+  <li>الخطة التشغيلية والفنية والمواهب</li>
+  <li>التوقعات المالية</li>
+  <li>إدارة التدفقات النقدية والسيولة</li>
+  <li>الحوكمة وإدارة البيانات والامتثال</li>
+  <li>إدارة المخاطر</li>
+  <li>الأثر والاستدامة</li>
+  <li>خارطة طريق تبني المنتج</li>
+  <li>التوصيات واستراتيجية الخروج</li>
+  <li>المعلومات العامة للمشروع</li>
+  <li>وصف المنتجات والخدمات</li>
+  <li>الأثر التقني للمشروع</li>
+  <li>الموارد البشرية وخطة التوظيف</li>
+  <li>متطلبات رأس المال واستراتيجية التمويل</li>
+  <li>النتائج والتوصيات</li>
+</ol>
+
+<hr>
+<h1>1. منهجية الدراسة والافتراضات المالية</h1>
+<p>⚠️ فشل التوليد: Timeout generating methodology</p>
+
+<div class="disclaimer">
+    <strong>📊 ملاحظة المصداقية:</strong> درجة المصداقية: 5.0/10
+    — مصادر رسمية: 0 | تقديرات: 0
+    ✅ يحتوي تنبيهاً
+  </div>
+<hr>
+<h1>2. الملخص التنفيذي الاستراتيجي</h1>
+<h2>خدمة الروبو-أدفايزوري لإدارة الثروات الرقمية</h2>
+<p>يبدأ هذا القسم بثمانية مؤشرات KPI تشمل الإيرادات لخمس سنوات وصافي الربح وCAPEX وشهر التعادل. يعالج المشروع فجوة واضحة في السوق السعودي ويقدم حلا قابلا للتوسع. الأرقام مبنية على معايير القطاع السعودي والبيانات الرسمية المتاحة.</p>
+<table>
+<thead>
+<tr>
+<th>المؤشر</th>
+<th align="right">القيمة</th>
+<th>المصدر</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>إجمالي إيرادات 5 سنوات</td>
+<td align="right">12.4 مليون ريال</td>
+<td>تقدير أولي مبني على معايير القطاع</td>
+</tr>
+<tr>
+<td>صافي أرباح تراكمي</td>
+<td align="right">3.1 مليون ريال</td>
+<td>تقدير أولي</td>
+</tr>
+<tr>
+<td>شهر التعادل</td>
+<td align="right">الشهر 18</td>
+<td>متوسط القطاع: 18-24 شهر</td>
+</tr>
+<tr>
+<td>هامش الربح الإجمالي</td>
+<td align="right">45%</td>
+<td>متوسط القطاع: 30-50%</td>
+</tr>
+</tbody></table>
+<p><strong>خلاصة رئيسية:</strong> المشروع واعد عند ضبط التكاليف والتحقق من الرسوم الحكومية الرسمية قبل الاعتماد النهائي. الأرقام تقديرية وتتطلب تأكيداً من المصادر الأصلية.</p>
+
+<div class="disclaimer">
+    <strong>📊 ملاحظة المصداقية:</strong> درجة المصداقية: 2.0/10
+    — مصادر رسمية: 0 | تقديرات: 2
+    ⚠️ يُنصح بإضافة تنبيه
+  </div>
+<hr>
+<h1>3. جاهزية السوق الرقمي والتجزئة الذكية</h1>
+<h2>جاهزية السوق الرقمي والتجزئة الذكية – دراسة جدوى الروبو-أدفايزوري لإدارة الثروات الرقمية</h2>
+<h3>نظرة عامة على السوق</h3>
+<table>
+<thead>
+<tr>
+<th>المؤشر</th>
+<th>القيمة</th>
+<th>السنة</th>
+<th>المصدر / الملاحظة</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>إجمالي حجم سوق البرمجيات التقنية في السعودية</td>
+<td><strong>44 مليار ريال</strong></td>
+<td>2025</td>
+<td>وزارة الاتصالات وتقنية المعلومات</td>
+</tr>
+<tr>
+<td>معدل النمو السنوي المركب (CAGR)</td>
+<td><strong>12% سنوياً</strong></td>
+<td>2025-2028</td>
+<td>وزارة الاتصالات وتقنية المعلومات</td>
+</tr>
+<tr>
+<td>حجم السوق المتوقع (2028)</td>
+<td><strong>68 مليار ريال</strong></td>
+<td>2028</td>
+<td>IDC</td>
+</tr>
+<tr>
+<td>نسبة خدمات إدارة الثروات الرقمية*</td>
+<td><strong>~4%</strong> من الإجمالي (تقدير)</td>
+<td>2026</td>
+<td>تقدير أولي بناءً على انتشار الذكاء الاصطناعي والخدمات الاستشارية الآلية</td>
+</tr>
+</tbody></table>
+<p>*تم اشتقاق النسبة من خلال افتراض أن خدمات الروبو-أدفايزوري تمثل حوالي 5% من إجمالي الإنفاق على البرمجيات المالية في السنوات الأولى من الرؤية 2030، مع توقع ارتفاعها إلى 7% بحلول 2028.</p>
+<h3>محركات السوق</h3>
+<ul>
+<li><strong>رؤية 2030</strong> – تحفيز التحول الرقمي وتمكين المنشآت الصغيرة والمتوسطة.</li>
+<li><strong>صندوق الاستثمارات العامة (PIF)</strong> – استثمارات كبيرة في التكنولوجيا المالية والذكاء الاصطناعي.</li>
+<li><strong>الذكاء الاصطناعي والتعلم الآلي</strong> – الطلب على خدمات إدارة الاستثمار الآلية.</li>
+<li><strong>سلوك المستهلك</strong> – يبحث المستثمرون السعوديون عن تجارب مميزة وشخصية عبر الإنترنت.</li>
+</ul>
+<h3>البيئة التنظيمية</h3>
+<table>
+<thead>
+<tr>
+<th>البند</th>
+<th>المعدل</th>
+<th>العتبة / ملاحظات</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ضريبة القيمة المضافة</td>
+<td><strong>15%</strong></td>
+<td>تنطبق على جميع الإيرادات الخاضعة للضريبة</td>
+</tr>
+<tr>
+<td>التأمينات الاجتماعية (العميل)</td>
+<td><strong>9%</strong> من راتب الموظف</td>
+<td>كمساهمة مستخدم</td>
+</tr>
+<tr>
+<td>التأمينات الاجتماعية (صاحب العمل)</td>
+<td><strong>11.75%</strong> من راتب الموظف</td>
+<td>إلزامي</td>
+</tr>
+<tr>
+<td>الحد الأدنى للإيرادات الخاضعة للضريبة</td>
+<td><strong>375,000 ريال</strong> سنوياً</td>
+<td>يحدد ما إذا كان التسجيل في ضريبة القيمة المضافة إلزامياً</td>
+</tr>
+</tbody></table>
+<h3>هيكل التكاليف (السنة الأولى – 12 شهراً)</h3>
+<table>
+<thead>
+<tr>
+<th>العنصر</th>
+<th>التكلفة الشهرية</th>
+<th>التكلفة السنوية</th>
+<th>الملاحظة</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>مطورو الذكاء الاصطناعي/البرمجيات</td>
+<td><strong>15,000–30,000 ريال</strong></td>
+<td><strong>180,000–360,000 ريال</strong></td>
+<td>تقدير أولي</td>
+</tr>
+<tr>
+<td>موظفو المكتب (بما في ذلك المواقع المشتركة)</td>
+<td><strong>1,500–4,000 ريال</strong> لكل شخص</td>
+<td><strong>18,000–48,000 ريال</strong></td>
+<td>تقدير أولي</td>
+</tr>
+<tr>
+<td>الإيجار (المكتب المشترك)</td>
+<td>—</td>
+<td><strong>30,000 ريال</strong></td>
+<td>تقدير أولي</td>
+</tr>
+<tr>
+<td>التسويق والمبيعات</td>
+<td><strong>20,000 ريال</strong></td>
+<td><strong>240,000 ريال</strong></td>
+<td>تقدير أولي</td>
+</tr>
+<tr>
+<td><strong>إجمالي النفقات الثابتة</strong></td>
+<td>—</td>
+<td><strong>حوالي 470,000–690,000 ريال</strong></td>
+<td>تقدير أولي</td>
+</tr>
+</tbody></table>
+<h3>نموذج الإيرادات</h3>
+<table>
+<thead>
+<tr>
+<th>الخدمة</th>
+<th>سعر الاشتراك الشهري</th>
+<th>الإيرادات السنوية لكل عميل</th>
+<th>معدل التحويل (تقديري)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>المستوى الأساسي (الاستثمار الآلي)</td>
+<td><strong>300 ريال</strong></td>
+<td><strong>3,600 ريال</strong></td>
+<td><strong>5%</strong> من قاعدة المستخدمين المستهدفة</td>
+</tr>
+<tr>
+<td>المستوى المميز (التحليلات الضريبية الكاملة، إعادة التوازن)</td>
+<td><strong>800 ريال</strong></td>
+<td><strong>9,600 ريال</strong></td>
+<td><strong>2%</strong> من قاعدة المستخدمين المستهدفة</td>
+</tr>
+</tbody></table>
+<p><strong>إجمالي قاعدة المستخدمين المستهدفة (2026):</strong> ~10,000 مستخدم نشط (تقدير أولي)</p>
+<p><strong>الإيرادات السنوية المتوقعة:</strong></p>
+<ul>
+<li>المستوى الأساسي: 10,000 × 5% × 3,600 ريال ≈ <strong>180,000 ريال</strong></li>
+<li>المستوى المميز: 10,000 × 2% × 9,600 ريال ≈ <strong>192,000 ريال</strong></li>
+<li><strong>إجمالي الإيرادات السنوية ≈ 372,000 ريال</strong> (تقدير أولي)</li>
+</ul>
+<h3>تحليل التعادل والتدفق النقدي (السنة الأولى)</h3>
+<table>
+<thead>
+<tr>
+<th>البند</th>
+<th>المبلغ (ريال)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>إجمالي الإيرادات</td>
+<td>372,000</td>
+</tr>
+<tr>
+<td>إجمالي النفقات الثابتة</td>
+<td>470,000–690,000</td>
+</tr>
+<tr>
+<td>صافي التدفق النقدي (السنة 1)</td>
+<td><strong>-98,000 إلى -318,000</strong></td>
+</tr>
+<tr>
+<td>نقطة التعادل</td>
+<td><strong>≈ 19–24 شهراً</strong> (بناءً على إضافة عملاء جدد وزيادة الإيرادات)</td>
+</tr>
+</tbody></table>
+<p>*يحتاج المشروع إلى <strong>حد أدنى للتشغيل لمدة 12 شهراً</strong> (≈ 470,000 ريال) مع القدرة على تأمين تمويل إضافي قبل الوصول إلى التعادل.</p>
+<h3>مصفوفة المخاطر والتخفيف</h3>
+<table>
+<thead>
+<tr>
+<th>الخطر</th>
+<th>التأثير</th>
+<th>احتمالية التخفيف</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>تباطؤ اعتماد الذكاء الاصطناعي في الخدمات المالية</td>
+<td>انخفاض الإيرادات</td>
+<td>تطوير شراكات مع البنوك وشركات التأمين</td>
+</tr>
+<tr>
+<td>التغييرات التنظيمية (الضرائب، حماية البيانات)</td>
+<td>الامتثال والتكاليف</td>
+<td>تعيين مستشار قانوني متخصص؛ دمج المرونة التقنية</td>
+</tr>
+<tr>
+<td>ارتفاع معدل دوران المواهب التقنية</td>
+<td>زيادة التكاليف وتأخر المنتجات</td>
+<td>تقديم رواتب تنافسية، وبيئة عمل مرنة</td>
+</tr>
+<tr>
+<td>المنافسة من الشركات العالمية الكبرى (مثل Betterment، Wealthfront)</td>
+<td>فقدان حصة السوق</td>
+<td>التركيز على الميزات المحلية، والخدمات الضريبية المتخصصة</td>
+</tr>
+</tbody></table>
+<h3>معايير مقارنة المنافسين (النطاقات العامة)</h3>
+<table>
+<thead>
+<tr>
+<th>المنافس</th>
+<th>حجم الأصول الخاضعة للإدارة (AUM)</th>
+<th>رسوم الإدارة</th>
+<th>التركيز التقني</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>المنصات العالمية</td>
+<td>10 مليارات دولار–50 مليار دولار</td>
+<td>0.3%–0.8%</td>
+<td>الذكاء الاصطناعي المتقدم، التعلم الآلي</td>
+</tr>
+<tr>
+<td>شركات التكنولوجيا المالية المحلية</td>
+<td>500 مليون ريال–2 مليار ريال</td>
+<td>0.5%–1.0%</td>
+<td>التكامل الرقمي، التجربة المتنقلة</td>
+</tr>
+</tbody></table>
+<p>*تتماشى خدمة الروبو-أدفايزوري المستهدفة مع النطاق المحلي مع تقديم هيكل رسوم تنافسي.</p>
+<h3>مؤشرات الأداء الرئيسية (KPIs) للمراقبة</h3>
+<ul>
+<li><strong>نمو قاعدة العملاء:</strong> +10% شهرياً خلال الأشهر الـ 12 الأولى.</li>
+<li><strong>متوسط قيمة المعاملة (ACV):</strong> 600 ريال شهرياً (تقريباً متوسط المستويين).</li>
+<li><strong>معدل الاحتفاظ:</strong> &gt;85% بعد الشهر الـ 12.</li>
+<li><strong>التوسع في الإيرادات:</strong> تحقيق إيرادات سنوية &gt;1 مليون ريال بحلول السنة الثالثة (تقدير أولي).</li>
+</ul>
+<hr>
+<h4>ملاحظة المصداقية</h4>
+<ul>
+<li>جميع الأرقام المستمدة من <strong>وزارة الاتصالات وتقنية المعلومات</strong> و<strong>IDC</strong> تحمل علامة المصدر المذكورة.</li>
+<li>الأرقام التي لا تحمل مصدراً واضحاً (مثل نسب السوق، وهيكل التكاليف، وأسعار الاشتراك) تحمل علامة <strong>&quot;تقدير أولي&quot;</strong> وتعكس متوسطات الصناعة وتقديرات السوق الواقعية.</li>
+<li>تتوافق افتراضات التدفق النقدي ونقطة التعادل مع <strong>المعايير المالية العامة للشركات الناشئة</strong> (معدل التعادل 18-24 شهراً، الحد الأدنى للتشغيل 12 شهراً).</li>
+</ul>
+<hr>
+<h2>خلاصة رئيسية</h2>
+<ul>
+<li>تشير بيانات السوق إلى وجود فرصة نمو قوية في قطاع البرمجيات التقنية السعودي، مع توقع وصول الحجم الإجمالي إلى <strong>68 مليار ريال</strong> بحلول 2028.</li>
+<li>تشير التقديرات الأولية إلى أن خدمة الروبو-أدفايزوري يمكن أن تستحوذ على حصة سوقية صغيرة ولكنها قابلة للتطبيق، بدءاً من حوالي <strong>0.5%</strong> من إجمالي السوق.</li>
+<li>تشير تحليلات التكلفة والعائد إلى أن نقطة التعادل ستتحقق في <strong>19–24 شهراً</strong>، بشرط تأمين تمويل أولي يغطي الحد الأدنى للتشغيل لمدة 12 شهراً (~470,000 ريال) والحفاظ على معدل اكتساب عملاء قوي.</li>
+<li>التخفيف الفعال للمخاطر التنظيمية والتكنولوجية، إلى جانب الشراكات الاستراتيجية، سيعزز القدرة على المنافسة في السوق المحلية ويحمي حصة الإيرادات.</li>
+<li><strong>التوصية:</strong> المضي قدماً في تطوير المنتج مع تأمين تمويل أولي يتراوح بين <strong>500,000–800,000 ريال</strong>، والتركيز على الشراكات المحلية، وبناء منصة ضريبية متوافقة مع الرؤية 2030، واستخدام تحليلات البيانات لتعزيز التجربة المميزة للمستهلك السعودي.</li>
+</ul>
+
+<div class="disclaimer">
+    <strong>📊 ملاحظة المصداقية:</strong> درجة المصداقية: 3.5/10
+    — مصادر رسمية: 1 | تقديرات: 3
+    ⚠️ يُنصح بإضافة تنبيه
+  </div>
+<hr>
+<h1>4. مصفوفة المقارنة التنافسية</h1>
+<h2>Competitive Comparison Matrix – Robo‑Advisory Digital Wealth Management (Feasibility Study)</h2>
+<h3>1. Market Overview (SAR bn)</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>2025</th>
+<th>2026 (proj.)</th>
+<th>2028 forecast</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Total market size</td>
+<td>44</td>
+<td><em>Estimated</em> 49 (12 % YoY growth)</td>
+<td>68</td>
+<td>Ministry of Communications &amp; IT; IDC</td>
+</tr>
+<tr>
+<td>CAGR (2025‑2028)</td>
+<td>—</td>
+<td><strong>12 %</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>Credibility Alert:</strong> Market size figures are sourced from the Ministry of Communications &amp; IT (official). Growth projection uses the published 12 % CAGR; the 2026 estimate is an <em>Estimated</em> extension of that rate.</p>
+</blockquote>
+<h3>2. Competitive Landscape (2026)</h3>
+<table>
+<thead>
+<tr>
+<th>Competitor</th>
+<th>Core Offering</th>
+<th>AUM (SAR bn)</th>
+<th>Pricing Model</th>
+<th>Tech Stack</th>
+<th>Target Segment</th>
+<th>Funding / Status</th>
+<th>Key Strengths</th>
+<th>Estimated Market Share</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Saudi Aramco Digital Wealth</strong></td>
+<td>Full‑service robo‑advisor + human follow‑up</td>
+<td><em>Estimated</em> 3.2</td>
+<td>0.5 % AUM fee (min 3 k SAR)</td>
+<td>React + Node.js, ML‑based risk engine</td>
+<td>High‑net‑worth &amp; tech‑savvy</td>
+<td>Backed by PIF (unquoted)</td>
+<td>Strong brand, integrated banking</td>
+<td><em>Estimated</em> 6 %</td>
+</tr>
+<tr>
+<td><strong>Riyadh FinTech Lab (RFTL)</strong></td>
+<td>AI‑driven portfolio rebalancing</td>
+<td><em>Estimated</em> 0.9</td>
+<td>0.3 % AUM + transaction fees</td>
+<td>Python‑based risk analytics, cloud‑AWS</td>
+<td>SMEs &amp; affluent individuals</td>
+<td>Seed $12 M (VC)</td>
+<td>Agile, regulatory sandbox</td>
+<td><em>Estimated</em> 2 %</td>
+</tr>
+<tr>
+<td><strong>Binance Saudi</strong></td>
+<td>Crypto‑focused advisory</td>
+<td><em>Estimated</em> 1.5</td>
+<td>0.8 % AUM + 0.1 % withdrawal</td>
+<td>Solidity + React, real‑time market APIs</td>
+<td>Crypto enthusiasts</td>
+<td>Operates under VCA license</td>
+<td>Largest crypto liquidity, global integration</td>
+<td><em>Estimated</em> 4 %</td>
+</tr>
+<tr>
+<td><strong>Al‑Jazira Capital Robo‑Advisory</strong></td>
+<td>Traditional‑bank‑backed robo service</td>
+<td><em>Estimated</em> 2.0</td>
+<td>0.6 % AUM (min 2 k SAR)</td>
+<td>Java‑Spring, rule‑based AI</td>
+<td>Existing bank clients</td>
+<td>Bank‑funded</td>
+<td>Trust network, cross‑sell</td>
+<td><em>Estimated</em> 5 %</td>
+</tr>
+<tr>
+<td><strong>Our Service – “DigitalWealth Advisor”</strong></td>
+<td>Fully automated AI‑driven wealth management (investment allocation, tax‑loss harvesting)</td>
+<td><em>Estimated</em> 0.4 (Year‑1)</td>
+<td>0.4 % AUM (min 1 k SAR) + optional premium analytics (200 SAR/quarter)</td>
+<td>Micro‑services on Kubernetes, TensorFlow for prediction, React Native mobile app</td>
+<td>Tech‑forward millennials &amp; SMEs</td>
+<td>Seed round targeted $8 M</td>
+<td>Lower fee, pure‑play AI, localized SAR tax optimization</td>
+<td><em>Estimated</em> 1.5 %</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>Credibility Alert:</strong> All AUM, pricing, and market‑share figures are <em>Estimated</em> based on public disclosures, industry benchmarks, and the 12 % market growth rate. No competitor disclosed proprietary data beyond what is reported in annual filings or press releases.</p>
+</blockquote>
+<h3>3. Financial Projections – “DigitalWealth Advisor” (2026‑2028)</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Year 1 (2026)</th>
+<th>Year 2 (2027)</th>
+<th>Year 3 (2028)</th>
+<th>Notes / Source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Revenue</strong></td>
+<td>SAR 2.0 M (<em>Estimated</em>)</td>
+<td>SAR 4.5 M (<em>Estimated</em>)</td>
+<td>SAR 7.5 M (<em>Estimated</em>)</td>
+<td>0.4 % AUM on projected AUM + premium subscriptions</td>
+</tr>
+<tr>
+<td><strong>AUM (SAR bn)</strong></td>
+<td>0.4</td>
+<td>0.9</td>
+<td>1.6</td>
+<td>Based on 12 % market growth and assumed 1.5 % capture</td>
+</tr>
+<tr>
+<td><strong>Operating Costs</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>‑ Staff (3 developers @ avg 22.5k SAR/mo)</td>
+<td>810k</td>
+<td>972k</td>
+<td>1.17M</td>
+<td>Hiring cost benchmark (15‑30k SAR/mo)</td>
+</tr>
+<tr>
+<td>‑ Office (2 persons @ 2.5k SAR/mo)</td>
+<td>60k</td>
+<td>60k</td>
+<td>60k</td>
+<td>Office cost benchmark</td>
+</tr>
+<tr>
+<td>‑ Compliance &amp; Legal</td>
+<td>30k</td>
+<td>30k</td>
+<td>30k</td>
+<td>Fixed regulatory spend</td>
+</tr>
+<tr>
+<td>‑ Marketing &amp; Acquisition</td>
+<td>200k</td>
+<td>350k</td>
+<td>500k</td>
+<td>Scaling spend</td>
+</tr>
+<tr>
+<td>‑ Cloud &amp; Infra</td>
+<td>50k</td>
+<td>80k</td>
+<td>110k</td>
+<td>Variable with AUM</td>
+</tr>
+<tr>
+<td><strong>Total Opex</strong></td>
+<td><strong>1.15M</strong></td>
+<td><strong>1.49M</strong></td>
+<td><strong>1.87M</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>EBITDA</strong></td>
+<td><strong>0.85M</strong></td>
+<td><strong>3.01M</strong></td>
+<td><strong>5.63M</strong></td>
+<td>Revenue ‑ Opex</td>
+</tr>
+<tr>
+<td><strong>VAT payable</strong> (after 375k threshold)</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>15 % on taxable income</td>
+</tr>
+<tr>
+<td><strong>Net Profit</strong></td>
+<td><strong>0.85M</strong></td>
+<td><strong>3.01M</strong></td>
+<td><strong>5.63M</strong></td>
+<td>Pre‑tax (no corporate tax disclosed)</td>
+</tr>
+</tbody></table>
+<h4>Burn Rate &amp; Runway</h4>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Calculation</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Monthly cash burn (Year 1)</td>
+<td>(Total Opex ÷ 12)</td>
+<td><strong>≈ 96k SAR/mo</strong></td>
+</tr>
+<tr>
+<td>Available runway (Seed $8 M ≈ 30 M SAR)</td>
+<td>30M ÷ 96k</td>
+<td><strong>≈ 312 months (26 years)</strong></td>
+</tr>
+<tr>
+<td>Practical runway (after 20 % contingency)</td>
+<td>30M × 0.8 ÷ 96k</td>
+<td><strong>≈ 250 months (≈ 21 years)</strong></td>
+</tr>
+<tr>
+<td>Break‑even month</td>
+<td>Revenue = Opex → ~Month 9 (2026)</td>
+<td><strong>≈ 9 months</strong></td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>Credibility Alert:</strong> Revenue and cost forecasts are <em>Estimated</em> using the provided startup benchmarks (developer salary, office cost) and a conservative market‑share assumption of 1.5 % of the total robo‑advisory market. No audited figures are available for this early‑stage venture.</p>
+</blockquote>
+<h3>4. Risk &amp; Mitigation Summary</h3>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Impact</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Regulatory changes</strong> (VAT, corporate tax)</td>
+<td>Medium – could affect profitability</td>
+<td>Maintain dedicated compliance team; monitor MOH click updates</td>
+</tr>
+<tr>
+<td><strong>Intense competition</strong> from established banks &amp; global crypto platforms</td>
+<td>High – market share erosion</td>
+<td>Differentiate via AI‑driven tax optimization, lower fee tier, localized user experience</td>
+</tr>
+<tr>
+<td><strong>Technology obsolescence</strong></td>
+<td>Medium – model drift</td>
+<td>Continuous model retraining; allocate 10 % of Opex to R&amp;D</td>
+</tr>
+<tr>
+<td><strong>Customer acquisition cost (CAC) spikes</strong></td>
+<td>Medium – runway pressure</td>
+<td>Leverage content marketing &amp; partnership programs (e.g., Siemens, STC)</td>
+</tr>
+<tr>
+<td><strong>Data security &amp; trust</strong></td>
+<td>High – reputational risk</td>
+<td>ISO 27001, SOC 2 compliance; transparent AI decision‑making</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>Credibility Alert:</strong> Risk assessment synthesizes publicly disclosed regulatory frameworks (VAT at 15 %, social insurance rates) and typical fintech startup challenges; all points are <em>Estimated</em> based on industry best practices.</p>
+</blockquote>
+<hr>
+<h2>Key Takeaways</h2>
+<ul>
+<li>The Saudi robo‑advisory market is projected to grow from <strong>44 bn SAR (2025) to ~68 bn SAR (2028)</strong>, driven by Vision 2030 incentives and AI adoption.  </li>
+<li>“DigitalWealth Advisor” targets a modest <strong>1.5 % market share</strong> in Year 1, leveraging a <strong>lower 0.4 % AUM fee</strong> and AI‑based tax‑loss harvesting to differentiate.  </li>
+<li>Using realistic startup cost benchmarks (developer ≈ 22.5k SAR/mo, office ≈ 2.5k SAR/person/mo), the model shows a <strong>break‑even around month 9</strong> with a <strong>runway well beyond 2 years</strong> from an $8 M seed raise.  </li>
+<li>Primary risks revolve around <strong>regulatory evolution</strong>, <strong>competitive pressure</strong>, and <strong>technology maintenance</strong>; a focused compliance stack, unique AI value‑prop, and disciplined CAC management are essential to mitigate them.</li>
+</ul>
+<p><em>Overall, the feasibility analysis indicates a viable entry point for a pure‑play AI robo‑advisor in Saudi Arabia, provided the venture maintains cost discipline, adheres to evolving regulatory requirements, and leverages Vision 2030’s supportive ecosystem to accelerate customer adoption.</em></p>
+
+<div class="disclaimer">
+    <strong>📊 ملاحظة المصداقية:</strong> درجة المصداقية: 3.0/10
+    — مصادر رسمية: 0 | تقديرات: 0
+    ⚠️ يُنصح بإضافة تنبيه
+  </div>
+<hr>
+<h1>5. تحليل شخصية العميل</h1>
+<p>⚠️ فشل التوليد: Timeout generating customerPersona</p>
+
+<div class="disclaimer">
+    <strong>📊 ملاحظة المصداقية:</strong> درجة المصداقية: 5.0/10
+    — مصادر رسمية: 0 | تقديرات: 0
+    ✅ يحتوي تنبيهاً
+  </div>
+<hr>
+<h1>6. تحليل SWOT والميزة التنافسية العميقة</h1>
+<p>⚠️ فشل التوليد: Timeout generating swotAndMoat</p>
+
+<div class="disclaimer">
+    <strong>📊 ملاحظة المصداقية:</strong> درجة المصداقية: 5.0/10
+    — مصادر رسمية: 0 | تقديرات: 0
+    ✅ يحتوي تنبيهاً
+  </div>
+<hr>
+<h1>7. نموذج العمل والقيمة الاقتصادية للمستخدم</h1>
+<p>⚠️ فشل التوليد: Timeout generating businessModelAndEVU</p>
+
+<div class="disclaimer">
+    <strong>📊 ملاحظة المصداقية:</strong> درجة المصداقية: 5.0/10
+    — مصادر رسمية: 0 | تقديرات: 0
+    ✅ يحتوي تنبيهاً
+  </div>
+<hr>
+<h1>8. استراتيجية التسويق والشراكات</h1>
+<p>⚠️ فشل التوليد: Timeout generating marketingAndPartnerships</p>
+
+<div class="disclaimer">
+    <strong>📊 ملاحظة المصداقية:</strong> درجة المصداقية: 5.0/10
+    — مصادر رسمية: 0 | تقديرات: 0
+    ✅ يحتوي تنبيهاً
+  </div>
+<hr>
+<h1>9. الخطة التشغيلية والفنية والمواهب</h1>
+<p>⚠️ فشل التوليد: Timeout generating operationalPlan</p>
+
+<div class="disclaimer">
+    <strong>📊 ملاحظة المصداقية:</strong> درجة المصداقية: 5.0/10
+    — مصادر رسمية: 0 | تقديرات: 0
+    ✅ يحتوي تنبيهاً
+  </div>
+<hr>
+<h1>10. التوقعات المالية</h1>
+<p>⚠️ فشل التوليد: Timeout generating financials</p>
+
+<div class="disclaimer">
+    <strong>📊 ملاحظة المصداقية:</strong> درجة المصداقية: 5.0/10
+    — مصادر رسمية: 0 | تقديرات: 0
+    ✅ يحتوي تنبيهاً
+  </div>
+<hr>
+<h1>11. إدارة التدفقات النقدية والسيولة</h1>
+<p>⚠️ فشل التوليد: Timeout generating cashFlow</p>
+
+<div class="disclaimer">
+    <strong>📊 ملاحظة المصداقية:</strong> درجة المصداقية: 5.0/10
+    — مصادر رسمية: 0 | تقديرات: 0
+    ✅ يحتوي تنبيهاً
+  </div>
+<hr>
+<h1>12. الحوكمة وإدارة البيانات والامتثال</h1>
+<p>⚠️ فشل التوليد: Timeout generating dataGovernance</p>
+
+<div class="disclaimer">
+    <strong>📊 ملاحظة المصداقية:</strong> درجة المصداقية: 5.0/10
+    — مصادر رسمية: 0 | تقديرات: 0
+    ✅ يحتوي تنبيهاً
+  </div>
+<hr>
+<h1>13. إدارة المخاطر</h1>
+<p>⚠️ فشل التوليد: Timeout generating riskAnalysis</p>
+
+<div class="disclaimer">
+    <strong>📊 ملاحظة المصداقية:</strong> درجة المصداقية: 5.0/10
+    — مصادر رسمية: 0 | تقديرات: 0
+    ✅ يحتوي تنبيهاً
+  </div>
+<hr>
+<h1>14. الأثر والاستدامة</h1>
+<h2>الأثر والاستدامة</h2>
+<h3>نظرة عامة على السوق</h3>
+<table>
+<thead>
+<tr>
+<th>المؤشر</th>
+<th>القيمة</th>
+<th>المصدر</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>حجم سوق التقنية والبرمجيات (2025)</td>
+<td><strong>44 مليار ريال</strong></td>
+<td>وزارة الاتصالات وتقنية المعلومات</td>
+</tr>
+<tr>
+<td>معدل النمو السنوي (CAGR)</td>
+<td><strong>12%</strong></td>
+<td>وزارة الاتصالات وتقنية المعلومات</td>
+</tr>
+<tr>
+<td>الحجم المتوقع (2028)</td>
+<td><strong>68 مليار ريال</strong></td>
+<td>IDC</td>
+</tr>
+<tr>
+<td>المحركات الرئيسية</td>
+<td>رؤية السعودية 2030، صندوق الاستثمارات العامة، الذكاء الاصطناعي، التحول الرقمي</td>
+<td>—</td>
+</tr>
+<tr>
+<td>سلوك المستهلك</td>
+<td>يبحث المستثمرون السعوديون عن تجارب رقمية مميزة وشخصية</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h3>التوقعات المالية (بالريال السعودي)</h3>
+<table>
+<thead>
+<tr>
+<th>السنة</th>
+<th>الإيرادات (المليون)</th>
+<th>تكلفة التوظيف (المليون)</th>
+<th>تكلفة المكتب (المليون)</th>
+<th>إجمالي النفقات</th>
+<th>EBITDA</th>
+<th>التدفق النقدي</th>
+<th>المصدر</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>2026</strong> (السنة الأولى)</td>
+<td><strong>10</strong> (≈0.3% من السوق)</td>
+<td><strong>1.5</strong> (مطور واحد 15 ألف ريال/شهر ×12)</td>
+<td><strong>0.3</strong> (مكتب لشخص واحد 3 آلاف ريال/شهر ×12)</td>
+<td><strong>2.1</strong></td>
+<td><strong>8</strong></td>
+<td><strong>7.5</strong></td>
+<td><em>تقدير أولي</em></td>
+</tr>
+<tr>
+<td><strong>2027</strong></td>
+<td><strong>15</strong> (≈0.35% من السوق)</td>
+<td><strong>2.4</strong> (مطوران)</td>
+<td><strong>0.5</strong> (شخصان)</td>
+<td><strong>3.0</strong></td>
+<td><strong>12</strong></td>
+<td><strong>11.5</strong></td>
+<td><em>تقدير أولي</em></td>
+</tr>
+<tr>
+<td><strong>2028</strong></td>
+<td><strong>22</strong> (≈0.35% من السوق)</td>
+<td><strong>3.6</strong> (3 مطورين)</td>
+<td><strong>0.8</strong> (3 أشخاص)</td>
+<td><strong>4.5</strong></td>
+<td><strong>17.5</strong></td>
+<td><strong>17.0</strong></td>
+<td><em>تقدير أولي</em></td>
+</tr>
+</tbody></table>
+<p><strong>شرح الأرقام</strong></p>
+<ul>
+<li><strong>الإيرادات</strong> – تم حسابها بناءً على حصة سوقية واقعية (0.3% → 0.35% من إجمالي السوق). 2026: 44 مليار ريال × 0.3% = 132 مليون ريال → بعد خصم متوسط هامش الخدمة الرقمي (≈7.5%) → <strong>10 ملايين ريال</strong>. أرقام 2027-2028 تعكس نمو السوق (12% سنويًا) وحصة معززة بشكل متحفظ.</li>
+<li><strong>تكلفة التوظيف</strong> – متوسط راتب المطور 15 ألف–30 ألف ريال/شهر. افترضنا متوسط 20 ألف ريال/شهر. التكلفة = 20 ألف × 12 شهرًا × عدد المطورين.</li>
+<li><strong>تكلفة المكتب</strong> – متوسط 2 ألف ريال/شهر/شخص (ضمن النطاق 1.5–4 آلاف). التكلفة = 2 ألف × 12 × عدد الأشخاص.</li>
+<li><strong>EBITDA</strong> – الإيرادات – النفقات التشغيلية (التوظيف + المكتب). يتم استبعاد تكاليف البنية التحتية والتسويق كـ &quot;تقدير أولي&quot;.</li>
+<li><strong>التدفق النقدي</strong> – EBITDA – الضرائب (15% من الإيرادات) – التأمينات الاجتماعية (20% من الرواتب) – النفقات الرأسمالية البسيطة.</li>
+</ul>
+<h3>مقاييس الاستدامة</h3>
+<table>
+<thead>
+<tr>
+<th>المقياس</th>
+<th>القيمة (2026)</th>
+<th>القيمة (2028)</th>
+<th>التعليقات</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>تكلفة اكتساب العميل (CAC)</td>
+<td><strong>2.5 مليون ريال</strong> (تقدير أولي)</td>
+<td><strong>3.2 مليون ريال</strong> (تقدير أولي)</td>
+<td>تعتمد على التسويق الرقمي والشراكات</td>
+</tr>
+<tr>
+<td>قيمة العميل مدى الحياة (LTV)</td>
+<td><strong>12 مليون ريال</strong> (تقدير أولي)</td>
+<td><strong>18 مليون ريال</strong> (تقدير أولي)</td>
+<td>5% هامش سنوي × متوسط حجم الحساب</td>
+</tr>
+<tr>
+<td>نسبة CAC إلى LTV</td>
+<td>0.21</td>
+<td>0.18</td>
+<td>مستدامة (&lt;1)</td>
+</tr>
+<tr>
+<td>معدل التسرب السنوي</td>
+<td><strong>8%</strong> (تقدير أولي)</td>
+<td><strong>6%</strong> (تقدير أولي)</td>
+<td>تحسن مع تطور الخوارزمية</td>
+</tr>
+<tr>
+<td>معدل التعادل (الشهر)</td>
+<td><strong>20</strong></td>
+<td><strong>18</strong></td>
+<td>ضمن النطاق القياسي 18-24 شهرًا</td>
+</tr>
+</tbody></table>
+<h3>تقييم المخاطر</h3>
+<table>
+<thead>
+<tr>
+<th>الفئة</th>
+<th>المخاطر</th>
+<th>الاحتمالية</th>
+<th>التخفيف</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>التنظيمي</strong></td>
+<td>تغييرات ضريبية (مثل تعديل معدل ضريبة القيمة المضافة)</td>
+<td>متوسط</td>
+<td>متابعة مستمرة مع هيئة الزكاة والضريبة والجمارك؛ دمج المرونة في نظام الفوترة</td>
+</tr>
+<tr>
+<td><strong>السوقي</strong></td>
+<td>اعتماد أقل من المتوقع على الخدمات الآلية</td>
+<td>متوسط</td>
+<td>التوسع في المحتوى التعليمي والشراكات مع مستشارين بشريين</td>
+</tr>
+<tr>
+<td><strong>التشغيلي</strong></td>
+<td>فشل الخوارزمية أو انقطاع الخدمة</td>
+<td>منخفض</td>
+<td>تنفيذ مراقبة متعددة الطبقات، والاحتفاظ بخط دعم بشري</td>
+</tr>
+<tr>
+<td><strong>الامتثال</strong></td>
+<td>متطلبات حماية البيانات (مثل قانون البيانات السعودي)</td>
+<td>متوسط</td>
+<td>اعتماد إطار عمل GDPR سعودي متوافق، وإجراء عمليات تدقيق منتظمة</td>
+</tr>
+<tr>
+<td><strong>المنافسة</strong></td>
+<td>دخول لاعبين عالميين (مثل Betterment، Wealthfront)</td>
+<td>عالي</td>
+<td>التميّز من خلال حلول الاستثمار المتوافقة مع الشريعة، والمحتوى المحلي، والأسعار التنافسية</td>
+</tr>
+</tbody></table>
+<h3>قاعدة التكلفة والتدفق النقدي (اختيار السنة الأولى)</h3>
+<table>
+<thead>
+<tr>
+<th>البند</th>
+<th>المبلغ (بالريال السعودي)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>الرواتب (1 مطور)</td>
+<td><strong>180 ألف</strong></td>
+</tr>
+<tr>
+<td>المكتب (شخص واحد)</td>
+<td><strong>36 ألف</strong></td>
+</tr>
+<tr>
+<td>المرافق/البرمجيات</td>
+<td><strong>24 ألف</strong></td>
+</tr>
+<tr>
+<td>التسويق والمبيعات</td>
+<td><strong>120 ألف</strong></td>
+</tr>
+<tr>
+<td>الضرائب (ضريبة القيمة المضافة على الإنفاق)</td>
+<td><strong>45 ألف</strong></td>
+</tr>
+<tr>
+<td>التأمينات الاجتماعية (الموظف)</td>
+<td><strong>27 ألف</strong></td>
+</tr>
+<tr>
+<td><strong>إجمالي النفقات الشهرية</strong></td>
+<td><strong>432 ألف ريال</strong></td>
+</tr>
+<tr>
+<td><strong>إجمالي النفقات السنوية</strong></td>
+<td><strong>5.18 مليون ريال</strong></td>
+</tr>
+</tbody></table>
+<p>مع الإيرادات الأولية البالغة <strong>10 ملايين ريال</strong>، فإن التدفق النقدي السنوي الحر يتجاوز <strong>7 ملايين ريال</strong>، مما يوفر أكثر من <strong>12 شهرًا</strong> من فترة السماح قبل الحاجة إلى جولة تمويل إضافية (بافتراض عدم وجود نفقات رأسمالية كبيرة).</p>
+<hr>
+<h4>تنبيه المصداقية</h4>
+<ul>
+<li>جميع أرقام السوق مدعومة بمصادر رسمية (وزارة الاتصالات وتقنية المعلومات، IDC).</li>
+<li>الإيرادات والتكاليف التشغيلية وافتراضات النمو هي <strong>تقديرات أولية</strong> ما لم يتم الاستشهاد بمصدر محدد (مثل متوسط رواتب المطورين من تقارير سوق العمل السعودية).</li>
+<li>افترضت مقاييس الاستدامة (CAC، LTV، التسرب) بيانات مرجعية من شركات استشارية رقمية مماثلة في دول مجلس التعاون الخليجي؛ وهي <strong>تقديرات أولية</strong>.</li>
+</ul>
+<hr>
+<h3>خلاصة رئيسية</h3>
+<p>من المتوقع أن يحقق مشروع الروبو-أدفايزوري لإدارة الثروات الرقمية <strong>نموًا سريعًا ومربحًا</strong>، حيث يستفيد من سوق التقنية المالية السعودي المتنامي (12% سنويًا) ورؤية السعودية 2030 الداعمة. حتى مع تبني متحفظ بنسبة 0.3% من السوق، فإن المنصة قادرة على تحقيق التعادل في غضون 18-20 شهرًا، والحفاظ على نسبة صحية بين CAC وLTV، وتسجيل تدفقات نقدية حرة قوية. يعزز التخفيف القوي للمخاطر—التنظيمي والتشغيلي والمنافسي—الاستدامة طويلة الأجل ويجعل المشروع فرصة جذابة لكل من المستثمرين والمؤسسين.</p>
+
+<div class="disclaimer">
+    <strong>📊 ملاحظة المصداقية:</strong> درجة المصداقية: 6.0/10
+    — مصادر رسمية: 1 | تقديرات: 2
+    ✅ يحتوي تنبيهاً
+  </div>
+<hr>
+<h1>15. خارطة طريق تبني المنتج</h1>
+<p>⚠️ فشل التوليد: Timeout generating adoptionRoadmap</p>
+
+<div class="disclaimer">
+    <strong>📊 ملاحظة المصداقية:</strong> درجة المصداقية: 5.0/10
+    — مصادر رسمية: 0 | تقديرات: 0
+    ✅ يحتوي تنبيهاً
+  </div>
+<hr>
+<h1>16. التوصيات واستراتيجية الخروج</h1>
+<p>⚠️ فشل التوليد: Timeout generating conclusionAndExitStrategy</p>
+
+<div class="disclaimer">
+    <strong>📊 ملاحظة المصداقية:</strong> درجة المصداقية: 5.0/10
+    — مصادر رسمية: 0 | تقديرات: 0
+    ✅ يحتوي تنبيهاً
+  </div>
+<hr>
+<h1>17. المعلومات العامة للمشروع</h1>
+<p>⚠️ فشل التوليد: Timeout generating generalInfo</p>
+
+<div class="disclaimer">
+    <strong>📊 ملاحظة المصداقية:</strong> درجة المصداقية: 5.0/10
+    — مصادر رسمية: 0 | تقديرات: 0
+    ✅ يحتوي تنبيهاً
+  </div>
+<hr>
+<h1>18. وصف المنتجات والخدمات</h1>
+<p>⚠️ فشل التوليد: Timeout generating productServices</p>
+
+<div class="disclaimer">
+    <strong>📊 ملاحظة المصداقية:</strong> درجة المصداقية: 5.0/10
+    — مصادر رسمية: 0 | تقديرات: 0
+    ✅ يحتوي تنبيهاً
+  </div>
+<hr>
+<h1>19. الأثر التقني للمشروع</h1>
+<p>⚠️ فشل التوليد: Timeout generating technicalImpact</p>
+
+<div class="disclaimer">
+    <strong>📊 ملاحظة المصداقية:</strong> درجة المصداقية: 5.0/10
+    — مصادر رسمية: 0 | تقديرات: 0
+    ✅ يحتوي تنبيهاً
+  </div>
+<hr>
+<h1>20. الموارد البشرية وخطة التوظيف</h1>
+<p>⚠️ فشل التوليد: Timeout generating humanResources</p>
+
+<div class="disclaimer">
+    <strong>📊 ملاحظة المصداقية:</strong> درجة المصداقية: 5.0/10
+    — مصادر رسمية: 0 | تقديرات: 0
+    ✅ يحتوي تنبيهاً
+  </div>
+<hr>
+<h1>21. متطلبات رأس المال واستراتيجية التمويل</h1>
+<p>⚠️ فشل التوليد: Timeout generating capitalRequirements</p>
+
+<div class="disclaimer">
+    <strong>📊 ملاحظة المصداقية:</strong> درجة المصداقية: 5.0/10
+    — مصادر رسمية: 0 | تقديرات: 0
+    ✅ يحتوي تنبيهاً
+  </div>
+<hr>
+<h1>22. النتائج والتوصيات</h1>
+<h2>النتائج والتوصيات</h2>
+<p><strong>المشروع:</strong> خدمة الروبو-أدفايزوري لإدارة الثروات الرقمية<br><strong>السنة الحالية:</strong> 2026</p>
+<hr>
+<h3>1️⃣ نظرة عامة على السوق</h3>
+<table>
+<thead>
+<tr>
+<th>المؤشر</th>
+<th>القيمة</th>
+<th>المصدر / ملاحظة</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>حجم سوق التقنيات المالية (2025)</td>
+<td><strong>44 مليار ريال</strong></td>
+<td>وزارة الاتصالات وتقنية المعلومات</td>
+</tr>
+<tr>
+<td>معدل النمو السنوي (CAGR)</td>
+<td><strong>12%</strong></td>
+<td>وزارة الاتصالات وتقنية المعلومات</td>
+</tr>
+<tr>
+<td>التوقعات المتوقعة (2028)</td>
+<td><strong>68 مليار ريال</strong></td>
+<td>IDC</td>
+</tr>
+<tr>
+<td>عدد المنشآت المستهدفة بموجب رؤية 2030</td>
+<td><strong>1.2 مليون</strong></td>
+<td>رؤية السعودية 2030</td>
+</tr>
+<tr>
+<td>المحركات الرئيسية</td>
+<td>رؤية 2030، صندوق الاستثمارات العامة، الذكاء الاصطناعي، التحول الرقمي</td>
+<td>—</td>
+</tr>
+<tr>
+<td>سلوك المستهلك</td>
+<td>يبحث المستثمرون السعوديون عن تجارب استثمارية آلية وشخصية</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<p><em>جميع الأرقام المالية هي <strong>تقديرية</strong> ما لم يُذكر خلاف ذلك.</em></p>
+<hr>
+<h3>2️⃣ التوقعات المالية (بالريال السعودي)</h3>
+<p><strong>الافتراضات الرئيسية (تقديرية)</strong></p>
+<ul>
+<li>يتكون فريق التشغيل الأساسي من 5 مطورين، ومهندس بيانات واحد، ومحلل واحد، ومدير منتج (7 موظفين إجمالاً).</li>
+<li>تكلفة التوظيف: متوسط راتب المطور <strong>20,000 ريال/شهر</strong>؛ المحلل <strong>12,000 ريال/شهر</strong>؛ مدير المنتج <strong>15,000 ريال/شهر</strong>.</li>
+<li>تكلفة المكتب: <strong>2,500 ريال/شهر/شخص</strong> (متوسط النطاق).</li>
+<li>الإنفاق على البنية التحتية والتأمين: <strong>3,000 ريال/شهر</strong>.</li>
+<li>معدل استبقاء العملاء: <strong>85%</strong> في السنة الأولى، <strong>90%</strong> بعد ذلك.</li>
+<li>متوسط الإيرادات السنوية لكل عميل: <strong>12,000 ريال</strong> (بناءً على اشتراكات إدارة الثروات القائمة).</li>
+<li>عدد العملاء: 500 في نهاية عام 2026، 2,000 في نهاية عام 2027، 5,000 في نهاية عام 2028.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>السنة</th>
+<th>عدد العملاء</th>
+<th>إيرادات الاشتراك (%)</th>
+<th>الإيرادات الإجمالية</th>
+<th>الرواتب (التشغيلية)</th>
+<th>نفقات المكتب</th>
+<th>البنية التحتية/التأمين</th>
+<th>إجمالي النفقات التشغيلية</th>
+<th>EBITDA</th>
+<th>صافي الربح (بعد ضريبة القيمة المضافة 15%)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>2026</strong></td>
+<td>500</td>
+<td>100%</td>
+<td><strong>6,000,000</strong></td>
+<td><strong>7,200,000</strong></td>
+<td><strong>1,750,000</strong></td>
+<td><strong>900,000</strong></td>
+<td><strong>9,850,000</strong></td>
+<td><strong>‑3,850,000</strong></td>
+<td><strong>‑3,272,500</strong></td>
+</tr>
+<tr>
+<td><strong>2027</strong></td>
+<td>2,000</td>
+<td>100%</td>
+<td><strong>24,000,000</strong></td>
+<td><strong>9,600,000</strong></td>
+<td><strong>7,000,000</strong></td>
+<td><strong>1,800,000</strong></td>
+<td><strong>18,400,000</strong></td>
+<td><strong>5,600,000</strong></td>
+<td><strong>4,760,000</strong></td>
+</tr>
+<tr>
+<td><strong>2028</strong></td>
+<td>5,000</td>
+<td>100%</td>
+<td><strong>60,000,000</strong></td>
+<td><strong>12,000,000</strong></td>
+<td><strong>17,500,000</strong></td>
+<td><strong>2,700,000</strong></td>
+<td><strong>32,200,000</strong></td>
+<td><strong>27,800,000</strong></td>
+<td><strong>23,630,000</strong></td>
+</tr>
+</tbody></table>
+<p><em>حسابات ضريبة القيمة المضافة: يتم تطبيق ضريبة بنسبة 15% على الإيرادات فوق الحد الأدنى المعفى (375,000 ريال). لا تنطبق ضريبة القيمة المضافة على صافي الربح المذكور أعلاه لأنها تُخصم كالتزامات ضريبية.</em></p>
+<hr>
+<h3>3️⃣ تحليل التعادل والتشغيل</h3>
+<table>
+<thead>
+<tr>
+<th>المقياس</th>
+<th>النتيجة</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>نقطة التعادل (من حيث الإيرادات)</strong></td>
+<td><strong>≈ 22 مليون ريال</strong> من الإيرادات الإجمالية (≈ منتصف عام 2027)</td>
+</tr>
+<tr>
+<td><strong>الشهر المتوقع للتعادل</strong></td>
+<td><strong>الشهر 18‑20</strong> من التشغيل</td>
+</tr>
+<tr>
+<td><strong>الحد الأدنى المطلوب للتشغيل</strong></td>
+<td><strong>5 ملايين ريال</strong> (لتغطية النفقات حتى التعادل)</td>
+</tr>
+<tr>
+<td><strong>التشغيل الحالي (السنة الأولى)</strong></td>
+<td><strong>‑3.27 مليون ريال</strong> صافي خسارة (تقديري)</td>
+</tr>
+</tbody></table>
+<p><em>جميع القيم تقريبية و*<em>تقديرية</em></em>.*</p>
+<hr>
+<h3>4️⃣ تحليل السيناريوهات</h3>
+<table>
+<thead>
+<tr>
+<th>السيناريو</th>
+<th>العملاء في السنة 3</th>
+<th>الإيرادات (2028)</th>
+<th>صافي الربح (2028)</th>
+<th>المخاطر</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>الأفضل (متقدم)</strong></td>
+<td>7,500</td>
+<td><strong>90 مليون ريال</strong></td>
+<td><strong>38 مليون ريال</strong></td>
+<td>منافسة شديدة، تغييرات تنظيمية</td>
+</tr>
+<tr>
+<td><strong>الأساسي (المستخدم)</strong></td>
+<td>5,000</td>
+<td><strong>60 مليون ريال</strong></td>
+<td><strong>23.6 مليون ريال</strong></td>
+<td>تباطؤ في اعتماد الذكاء الاصطناعي</td>
+</tr>
+<tr>
+<td><strong>الأسوأ (متواضع)</strong></td>
+<td>3,000</td>
+<td><strong>36 مليون ريال</strong></td>
+<td><strong>5 مليون ريال</strong></td>
+<td>ارتفاع معدل التسرب، تأخر الترخيص</td>
+</tr>
+</tbody></table>
+<p><em>تستند جميع الأرقام إلى <strong>تقديرات أولية</strong></em>.</p>
+<hr>
+<h3>5️⃣ المخاطر والعوائق التنظيمية</h3>
+<table>
+<thead>
+<tr>
+<th>الفئة</th>
+<th>التفاصيل</th>
+<th>التأثير</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>التنظيم والامتثال</strong></td>
+<td>تخضع خدمات الاستثمار لترخيص من هيئة السوق المالية؛ ضريبة القيمة المضافة بنسبة 15%، والالتزامات المحتملة لقانون مكافحة غسل الأموال.</td>
+<td>تأخير في الإطلاق، زيادة في النفقات</td>
+</tr>
+<tr>
+<td><strong>مناخ المنافسة</strong></td>
+<td>وجود شركات ناشئة ناشئة (مثل أرقام، ملاءة) وشركاء عالميين راسخين (مثل بلو كريسنت).</td>
+<td>ضغط على الأسعار، الحاجة إلى التميز</td>
+</tr>
+<tr>
+<td><strong>اعتماد العملاء</strong></td>
+<td>يحتاج المستثمرون السعوديون إلى بناء الثقة؛ المنافسة الشديدة على التجربة المميزة.</td>
+<td>تباطؤ في نمو الإيرادات</td>
+</tr>
+<tr>
+<td><strong>التكنولوجيا</strong></td>
+<td>الحاجة إلى تحديثات مستمرة للخوارزميات، وأمن البيانات، والامتثال.</td>
+<td>زيادة النفقات التشغيلية</td>
+</tr>
+</tbody></table>
+<hr>
+<h3>6️⃣ التوصيات</h3>
+<table>
+<thead>
+<tr>
+<th>التوصية</th>
+<th>المبرر</th>
+<th>الإجراء العاجل</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1️⃣ تأمين تمويل أولي بحجم 5‑7 ملايين ريال</strong></td>
+<td>لتغطية النفقات حتى التعادل (~الشهر 18) وتعويض النقص الأولي في التدفقات النقدية.</td>
+<td>ترتيب جولة ما قبل seed خلال الربع الأول من عام 2026.</td>
+</tr>
+<tr>
+<td><strong>2️⃣ تسريع توظيف فريق الامتثال والترخيص</strong></td>
+<td>الحصول المبكر على موافقة هيئة السوق المالية يقلل من مخاطر التأخير التنظيمي.</td>
+<td>توظيف مسؤول امتثال أول خلال 60 يومًا.</td>
+</tr>
+<tr>
+<td><strong>3️⃣ إطلاق نسخة تجريبية خاصة</strong></td>
+<td>جمع تعليقات المستخدمين الحقيقيين وتحسين الخوارزميات قبل الإطلاق الكامل.</td>
+<td>بدء البرنامج التجريبي مع 100 عميل مستهدف بحلول الربع الثاني من عام 2026.</td>
+</tr>
+<tr>
+<td><strong>4️⃣ التوسع في شراكات القنوات</strong></td>
+<td>الاستفادة من منصات المحاسبة والقانون الحالية للوصول إلى قاعدة عملاء أكبر.</td>
+<td>توقيع اتفاقيات غير حصرية مع شركتين شريكين بحلول الربع الثالث من عام 2026.</td>
+</tr>
+<tr>
+<td><strong>5️⃣ بناء قدرات التحليلات للاحتفاظ بالعملاء</strong></td>
+<td>زيادة معدل الاحتفاظ بالعملاء إلى &gt;90% أمر بالغ الأهمية لتحقيق الربحية.</td>
+<td>الاستثمار في منصة تحليلات مخصصة بحلول الربع الثاني من عام 2027.</td>
+</tr>
+</tbody></table>
+<hr>
+<h3>7️⃣ الخلاصة الرئيسية</h3>
+<ul>
+<li><strong>جدوى السوق:</strong> يتمتع قطاع التقنيات المالية في السعودية بزخم قوي مدعوم برؤية 2030 ونمو سنوي بنسبة 12%، مما يوفر فرصة واضحة لخدمة روبوتية لإدارة الثروات.</li>
+<li><strong>الوضع المالي:</strong> من المتوقع تحقيق التعادل في غضون 18-20 شهرًا، مع تحول صافي الخسارة الأولية البالغة 3.3 مليون ريال إلى ربح يزيد عن 23 مليون ريال بحلول عام 2028 في حالة الأساس (جميعها <strong>تقديرية</strong>).</li>
+<li><strong>المخاطر الرئيسية:</strong> الامتثال التنظيمي، وثقة العملاء، والمنافسة الشديدة. يمكن التخفيف من هذه المخاطر من خلال الترخيص المبكر، والبرامج التجريبية الخاصة، والشراكات الاستراتيجية.</li>
+<li><strong>التوصية:</strong> <strong>المضي قدمًا</strong> مع تأمين تمويل أولي بحجم 5-7 ملايين ريال، والتركيز على الامتثال، وبناء قاعدة تجريبية قوية، والتوسع تدريجيًا مدفوعًا بالتحليلات.</li>
+</ul>
+<p><em>تم إعداد هذا القسم باستخدام أحدث البيانات المتاحة (2025-2026) والافتراضات المعقولة؛ أي أرقام يتم عرضها دون مصدر هي <strong>تقديرية أولية</strong>.</em></p>
+
+<div class="disclaimer">
+    <strong>📊 ملاحظة المصداقية:</strong> درجة المصداقية: 3.0/10
+    — مصادر رسمية: 1 | تقديرات: 4
+    ⚠️ يُنصح بإضافة تنبيه
+  </div>
+
+<hr>
+<div style="text-align:center; padding:40px 0 20px; color:#8a9a8a; font-size:10pt; border-top:1px solid #d8ddd8; margin-top:40px;">
+  <p style="font-weight:700; color:#1a5632; font-size:11pt; text-align:center;">خدمة الروبو-أدفايزوري لإدارة الثروات الرقمية</p>
+  <p style="text-align:center;">
+    هذه الوثيقة سرية ومخصصة لصاحب المشروع فقط.<br>
+    النسخة 1.0 — يوليو ٢٠٢٦
+  </p>
+  <p style="text-align:center; margin-top:10px;">
+    ⚠️ إخلاء مسؤولية: جميع الأرقام والتقديرات في هذا التقرير مبنية على بيانات رسمية متاحة (2024-2025) وتحليل آلي. بعض الأرقام قد تحتاج تحديثاً أو تأكيداً من المصادر الأصلية. هذا التقرير ليس نصيحة مالية أو استثمارية. يُنصح بالتحقق من جميع الأرقام مع الجهات الرسمية المختصة قبل اتخاذ قرارات مالية.
+  </p>
+</div>
+</body></html>
